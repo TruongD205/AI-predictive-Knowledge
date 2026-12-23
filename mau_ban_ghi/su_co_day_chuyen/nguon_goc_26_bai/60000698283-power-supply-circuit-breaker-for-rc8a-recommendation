@@ -1,8 +1,0 @@
-Modified on Wed, Oct 16, 2024 at 8:28 PM 
- Please read our Legal Disclaimer before executing any steps on this article. 
- When inserting a circuit breaker between the robot and the AC input power supply, select the circuit breaker with breaking capacity higher than the following specification. Use a high frequency-proof leakage breaker for inverters. - MCCB 12.5A Cable 1.5mm^2 Current 10A Recommended circuit breaker example : CP33V/15 (Fuji Electric FA Components & Systems Co., Ltd.) 
- NOTE:
-Using a circuit breaker with breaking capacity lower than the following specification may cause the circuit breaker to be shut down due to robot operation. 
- CAUTION Take preventive measures against any electrical hazards, such as electric shock, caused by leakage current or grounding fault. For countermeasures, refer to the following points. - Use an earth leakage circuit breaker. - Refer to EN 60204-1 (European Norm).
- Owner's Manual https://www.fa-manuals.denso-wave.com/en/usermanuals/002612/ 
- 

@@ -1,9 +1,0 @@
-How to offset the angle from flange to end of tooling : Knowledge Base
-Modified on Wed, Mar 5, 2025 at 11:26 AM 
-Please read our Legal Disclaimer before executing any steps on this article. 
-Overview
-The angles for your end of arm tooling, Rx, Ry, and Rz, are all set manually as the easy edit option cannot determine how this angle will be based on the points taught. The easy edit option always sets the tool angles to 0.
-If you are unsure if you set the angles correctly, you can verify the tool offset inside of Wincaps3 by going to the arm operation tab and selecting your motion mode as tool and then selecting the tool offset you created. You should see a red coordinate system pop up on the 3D arm view. It will also indicate the directions of positive X, Y, and Z in the tool coordinate. The image below shows the tool offset without the correct rotations.
-Inside Wincaps3, as you modify the tool coordinate system, you will see the red tool coordinate system shift as well as long as it is selected in the arm operation window. Here we have the corrected offset which is set to follow the direction of the tool’s Z axis. 
-Owner's Manual Reference 
-https://www.fa-manuals.denso-wave.com/en/usermanuals/001577/

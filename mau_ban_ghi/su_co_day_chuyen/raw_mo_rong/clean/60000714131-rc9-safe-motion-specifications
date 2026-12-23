@@ -1,3 +1,0 @@
-RC9 Safe Motion Specifications : Knowledge Base
-Modified on Tue, Mar 4, 2025 at 8:01 PM 
-The RC9 controller with the VM-B and VL robots includes safety motion in addition to the standard safety inputs for emergency stops, protective stops, and enable auto inputs. Here is a description of the safety motion IO.

@@ -1,8 +1,0 @@
-What's Next: : Knowledge Base
-Modified on Tue, Oct 22, 2024 at 6:46 PM 
-Please read our Legal Disclaimer before executing any steps on this article. 
-Now that the COBOTTA OSS Type has been setup, it is time to interact with the COBOTTA and test out its various functions. The following list provides guides on how to interface with the COBOTTA through the 3D Interfacing Software (RVIZ), how to move the COBOTTA with Python, and how to interact with the COBOTTA using the rosservice and the rostopic commands through the Ubuntu terminal. These guides contain reference links for the user to use and go into further detail on how to operate the COBOTTA's various tools. 
-- Guide on Using the MOVEIT Software (RVIZ) 
-- Guide on Using Python 
-- Guide on Using the Terminal Commands: ROSSERVICE 
-- Guide on Using the Terminal Commands: ROSTOPIC

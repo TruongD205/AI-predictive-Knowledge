@@ -1,5 +1,0 @@
-Can you move a robot by hand? : Knowledge Base
-Modified on Tue, Jun 8, 2021 at 9:49 AM 
-Response
-For our industrial robot lineup it is not possible unless you are moving a joint motor that does not have a brake or you have released the brakes through the pendant.
-Collaborative robots like COBOTTA are able to be moved by hand as part of their normal operation and programming.

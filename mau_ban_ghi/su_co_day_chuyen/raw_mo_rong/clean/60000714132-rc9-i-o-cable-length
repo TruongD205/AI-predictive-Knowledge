@@ -1,4 +1,0 @@
-RC9 I/O cable length : Knowledge Base
-Modified on Tue, Mar 4, 2025 at 8:01 PM 
-The RC9 IO cables EMC evaluation for noise is only tested up to 15m in length. However, these cables can be extended to 30m using the proper cable specifications and ensuring the cable is not within close proximity of equipment that general a lot of noise such as power supply.
-https://www.fa-manuals.denso-wave.com/en/RC9/010206/

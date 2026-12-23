@@ -1,7 +1,0 @@
-DENSO robotics RC8/RC8A/COBOTTA - Changing Supervisory Task (TSR) settings on Wincaps III : Knowledge Base
-Modified on Wed, Oct 16, 2024 at 9:09 PM 
-Please read our Legal Disclaimer before executing any steps on this article. 
-Answer
-You can use Wincaps III to change Supervisory Task settings. On the Wincaps project, go to PROJECT >> Parameter and select Program from the list on the left 
-NOTE: 
-Remember to transfer your project once you have made parameter changes.
