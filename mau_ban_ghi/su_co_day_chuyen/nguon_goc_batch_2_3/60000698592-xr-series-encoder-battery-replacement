@@ -1,0 +1,25 @@
+Modified on Tue, Oct 22, 2024 at 7:05 PM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Overview 
+The encoder built in the servomotor stores position data. To prevent the position data from being lost, the encoder backup batteries supply power to the encoder memory. Periodically replace the encoder backup batteries that are loaded in the robot unit. This procedure applies to the following robot types: XR-4341*, XR-437**, XR-43A**, XR2-43411 .
+Tools and Parts needed
+- Philips-head screwdriver
+- Encoder backup battery for HS series robots. - 410679-0010 – Encoder backup battery (2set)
+NOTE: If you are not sure which part number you need or the Robot Arm you own, please stop and contact your DENSO Robotics sales representative. 
+Video Tutorial 
+Step by Step Guide 
+Step 1 
+Prepare a new set of 2 backup batteries for replacement.
+Note: When you replace batteries, be sure to replace both batteries at the same replacement timing. 
+Step 2 
+Turn the controller power OFF. 
+Step 3 
+The location of the encoder backup batteries is shown below. 
+Step 4 
+There are three connectors, two of which are connected to batteries and the remaining one is covered with a connector cap. 
+Put the battery cover back into place and tighten the three bolts. (Tightening torque: 0.8 ±0.2 N▪m)
+Next Steps: 
+- Setting RC7 next battery replacement date 
+- Setting RC8/RC8A next battery replacement date 
+Owner's Manual Reference
+https://www.fa-manuals.denso-wave.com/en/usermanuals/004865/

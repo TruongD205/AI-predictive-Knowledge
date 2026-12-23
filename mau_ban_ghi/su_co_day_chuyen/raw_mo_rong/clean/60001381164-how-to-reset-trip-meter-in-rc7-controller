@@ -1,0 +1,21 @@
+How to reset trip meter in RC7 controller : Knowledge Base
+Modified on Mon, Aug 19, 2024 at 4:38 PM 
+Overview 
+Using the Odometer and trip meter in the controller is a good way to track a robots travel distance over time. It can be a good idea to use the trip meter to reset the robots travel distance after a PM event, or after swapping the robot arm. Follow the steps below to reset a robots trip meter.
+Tools and Parts Needed 
+Full sized teaching pendant
+Step by Step Guide 
+Step 1 
+From the main screen select the “Set” button.
+Step 2 
+Select the “Maint” button.
+Step 3 
+Select the “Odometer” button.
+Step 4 
+Select the “Reset” button.
+Step 5 
+Push “OK” to reset the trip meter. The values will be zeroed out after you select “OK”.
+Attachments (1)
+pdf 
+RC7 Resetting Trip Meter.pdf
+570 KB

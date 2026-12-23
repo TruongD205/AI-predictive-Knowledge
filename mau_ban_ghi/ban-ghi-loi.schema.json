@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://localhost/nckh/schema/ban-ghi-loi.schema.json",
+  "title": "Bản ghi tri thức xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô",
+  "description": "Khung dữ liệu Bước 1. Một bản ghi = một sự cố cụ thể, mô tả được bằng dấu hiệu, xử lý được bằng trình tự bước, và kiểm chứng được bằng nguồn + người duyệt. Bản ghi thiếu 'nguon' hoặc 'nguoi_duyet' là không hợp lệ.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ma_loi",
+    "ten_loi",
+    "dau_hieu",
+    "cac_buoc_xu_ly",
+    "nguon",
+    "nguoi_duyet",
+    "trang_thai_duyet"
+  ],
+  "properties": {
+    "ma_loi": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,24}$",
+      "description": "Mã duy nhất. Tự đặt theo nhóm thiết bị, ví dụ SPK-01 (bugi), ACO-01 (dầu máy nén), AND-07 (andon cơ điện)."
+    },
+    "ten_loi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vi"],
+      "properties": {
+        "vi": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "en": { "type": "string" }
+      }
+    },
+    "nhom_thiet_bi": {
+      "type": "string",
+      "description": "Nhãn phân loại để lọc và để đếm tần suất lỗi lặp lại. Lấy từ danh sách cố định trong HUONG-DAN-DIEN.md, không tự chế từ mới.",
+      "minLength": 3
+    },
+    "dau_hieu": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Cái người vận hành NHÌN/NGHE/THẤY. Đây là trường chính để truy xuất, vì thợ hỏi bằng dấu hiệu chứ không hỏi bằng mã lỗi.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vi"],
+        "properties": {
+          "vi": { "type": "string", "minLength": 4 },
+          "en": { "type": "string" },
+          "kieu": { "enum": ["nhin", "nghe", "do_luong", "cam_giac", "tin_hieu_may"] }
+        }
+      }
+    },
+    "nguyen_nhan": {
+      "type": "array",
+      "description": "Nguyên nhân gốc, mỗi cái gắn độ phổ biến. Không có độ phổ biến thì hệ thống không biết nên gợi ý cái nào trước.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mo_ta_vi", "do_phoi_bien"],
+        "properties": {
+          "mo_ta_vi": { "type": "string", "minLength": 4 },
+          "en": { "type": "string" },
+          "do_phoi_bien": { "enum": ["cao", "trung", "thap"] },
+          "can_cu": {
+            "type": "string",
+            "description": "Dựa vào đâu mà biết nguyên nhân này phổ biến: số lần gặp, tài liệu, hay ý kiến thợ. Bắt buộc nếu do_phoi_bien = cao."
+          }
+        }
+      }
+    },
+    "cac_buoc_xu_ly": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Trình tự hành động. Sắp theo thu_tu, mỗi bước một hành động, không gộp hai việc vào một bước.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["thu_tu", "hanh_dong_vi"],
+        "properties": {
+          "thu_tu": { "type": "integer", "minimum": 1 },
+          "hanh_dong_vi": { "type": "string", "minLength": 4 },
+          "en": { "type": "string" },
+          "thoi_gian_giay": { "type": ["number", "null"], "minimum": 0 },
+          "dung_cu": { "type": "string", "description": "Dụng cụ/thiết bị cần lấy sẵn" }
+        }
+      }
+    },
+    "luu_y_tho": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Mẹo thực tế mà sách không viết, ví dụ 'hay kẹt ở khớp nối số 3', 'đừng vặn hết cỡ khi còn áp'."
+    },
+    "an_toan": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Điều cấm/rủi ro. Mảng rỗng chỉ chấp nhận khi người duyệt xác nhận là không có yếu tố nguy hiểm."
+    },
+    "thoi_gian_phoi_bien_phut": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Thời gian xử lý trung bình, chỉ ghi khi ĐO bằng đồng hồ. Để null nếu chưa đo. Không được ước lượng mà không ghi là ước lượng."
+    },
+    "bien_the_khac": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lời kể khác nhau giữa các thợ cho cùng một lỗi. Không tự xử lý mâu thuẫn; ghi lại và giữ nguyên."
+    },
+    "lien_quan": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,24}$" },
+      "description": "Mã lỗi hay đi kèm."
+    },
+    "nguon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["loai", "mo_ta"],
+      "properties": {
+        "loai": {
+          "enum": [
+            "phong_van_tho",
+            "tu_do_o_xuong",
+            "tai_lieu_cong_khai",
+            "denso_duoc_cap",
+            "nhat_ky_theo_doi_loi"
+          ]
+        },
+        "mo_ta": { "type": "string", "minLength": 8 },
+        "url": { "type": "string" },
+        "so_doc_gia": { "type": "string", "description": "Số hiệu bản tin/tài liệu, ví dụ 10-AC-2019-EU" },
+        "ngay_truy_cap": { "type": "string", "format": "date" },
+        "da_anh_danh": { "type": "boolean", "description": "loai = denso_duoc_cap hoac phong_van_tho thi bat buoc phai la true truoc khi file ra khoi may cua nhom." }
+      }
+    },
+    "nguoi_duyet": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Người thật chịu trách nhiệm nội dung. Nhóm trưởng KHÔNG được tự duyệt thay thợ. Khi chưa có, ghi [{ 'ten': 'CHUA_DUYET' }] và để trang_thai_duyet = chua_duyet.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ten"],
+        "properties": {
+          "ten": { "type": "string", "minLength": 2 },
+          "vai": { "type": "string" },
+          "ngay": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "trang_thai_duyet": {
+      "enum": ["chua_duyet", "da_duyet", "co_bien_the", "bi_bac"],
+      "description": "chua_duyet = bản nháp, không được dùng làm đáp án trong demo; da_duyet = thợ xác nhận; co_bien_the = thợ bất đồng, đã ghi vào bien_the_khac; bi_bac = không còn giá trị."
+    },
+    "nhat_ky_dich": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vi", "en", "tac_gia"],
+        "properties": {
+          "vi": { "type": "string" },
+          "en": { "type": "string" },
+          "tac_gia": { "type": "string" },
+          "ngay": { "type": "string", "format": "date" }
+        }
+      },
+      "description": "Bản dịch phải ghi ai dịch và ngày dịch, để hội đồng biết thuật ngữ kỹ thuật do ai chốt."
+    }
+  }
+}

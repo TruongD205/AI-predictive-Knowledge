@@ -1,0 +1,33 @@
+Setting RC7 next battery replacement date : Knowledge Base
+Modified on Tue, Mar 4, 2025 at 7:16 PM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Overview 
+After replacing the memory backup battery, set the next battery replacement date from the teach pendant, according to the following procedure.
+Note: Check that the system clock of the robot controller shows the correct date beforehand. If it is incorrect, the next replacement date will also become incorrect.
+This procedure applies to the following controller types: RC7M, RC7 .
+Video Tutorial 
+Step-by-Step guide 
+Step 1 
+On the top screen of the teach pendant, press [F6 Set]. 
+The Settings (Main) window appears.
+Step 2 
+Press [F6 Maint.] in the Settings (Main) window. 
+The Maintenance menu appears.
+Step 3 
+Press [F4 Battery] in the Maintenance menu. 
+The Next Battery Replacement Date window appears.
+In the top of the window, the current setting is displayed.
+The date entry areas show the default replacement date that is two years later of the current data at which you open this window, assuming that the battery service life is
+two years.
+Step 4 
+Press OK. 
+Note: 
+If you do not want to change the replacement date, press Cancel.
+The message "Are you sure you want to set the next battery replacement date?" appears. 
+Step 5 
+Press OK. 
+The screen returns to the Settings (Main) window.
+Owner’s Manual Reference 
+Manual/Section Name: RC7M Controller Manual, Section 6.5.2
+Document Name: rc7m_inter-e.pdf
+Download link: https://www.denso-wave.com/authupd/21032/17122_contents4.zip

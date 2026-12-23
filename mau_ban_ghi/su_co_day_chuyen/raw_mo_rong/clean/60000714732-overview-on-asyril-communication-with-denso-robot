@@ -1,0 +1,7 @@
+Overview on Asyril communication with DENSO Robot : Knowledge Base
+Modified on Wed, Mar 2, 2022 at 12:14 PM 
+A. The Asyril Asycube is a third party device that can be used in conjunction with the DENSO RC8/A controller. The connection is handled through the Asyril Asycube provider. The provider is unlocked within the RC8/A controller with firmware versions 2.7 and above. Previous firmware versions much either be updated or have the provider manually loaded onto the controller. Typical connection is handled over TCP/IP. 
+Provider guide link:
+https://www.fa-manuals.denso-wave.com/subfolder/en/usermanuals/img/001511/Asyril_Asycube_Provider_User_Guide_en.pdf 
+The Asycube comes in multiple sizes depending on your application. You can refer to the link below for details on the product.
+https://www.asyril.com/en/products/asycube-flexible-feeders.html

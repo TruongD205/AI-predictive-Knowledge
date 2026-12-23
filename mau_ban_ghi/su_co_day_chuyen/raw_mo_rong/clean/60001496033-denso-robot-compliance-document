@@ -1,0 +1,16 @@
+DENSO Robot Compliance Document : Knowledge Base
+Modified on Tue, Mar 18, 2025 at 9:58 AM 
+Overview 
+This document shows how to find and request a Declaration of Incorporation document. This documents states what standards our robots conform to. These standards can vary based on the robot and controller. Please use the following steps to see what standards your DENSO robot conforms to. 
+Step by Step Guide 
+Step 1 
+Create a login with DENSO Wave's website. - https://support.densorobotics.com/en/support/solutions/articles/60000697363-creating-a-user-account-on-denso-wave- 
+- https://www.denso-wave.com/en/robot/member/entry.php 
+Step 2 
+Click the member menu button and click USER MANUALS
+Step 3 
+Select the appropriate manual set. Most of our small robots will be referenced in the RC8 series user manuals.
+Step 4 
+Expand the robots menu and expand the specific series you want to find information on. From here, expand the Appendices and you should find a link for information on standards.
+Step 5 
+This information will contain conformity for both the robot and controller.

@@ -1,0 +1,17 @@
+Turning off controller and restart : Knowledge Base
+Modified on Tue, Oct 22, 2024 at 6:11 PM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Overview 
+Applicable Errors: 
+6009 – Turning off controller and restart 
+Error Description: 
+The 6009 error may generate after resolving certain level 5 errors (such as resetting encoders responsible for generating level 5 errors). The 6009 error code signifies that the cause of level 5 error has been resolved and power must be manually cycled to complete the process. 
+Remedy: 
+Use the power switch on the front of the controller to power the controller down. Wait 10 seconds prior to using the power switch to turn the controller back on. 
+Tools and Parts Needed 
+Teaching Pendant 
+Next Steps: 
+- For repair options in the Americas please contact support@densorobotics.com 
+- For repair options outside of the Americas, please contact your local Denso Service Center. 
+Owner's Manual Reference 
+- Download RC7 Manual Pack to aid and determine the correct controller configuration. CADs and Manuals - DENSO Robotics

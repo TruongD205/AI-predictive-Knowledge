@@ -1,0 +1,74 @@
+Modified on Thu, Jun 11 at 3:09 PM 
+- Please read our Legal Disclaimer prior to executing any steps in this article 
+Overview 
+The Denso RC7M series and RC5 series robot controllers can occasionally generate overcurrent errors. This is not always cause for alarm, but the presence of the errors does sometimes mean the arm or controller will need to be serviced. The applicable errors this article covers are listed below.
+- 6119 – J1 Overcurrent 
+- 611A – J2 Overcurrent 
+- 611B – J3 Overcurrent
+- 611C – J4 Overcurrent
+- 611D – J5 Overcurrent
+- 611E – J6 Overcurrent
+- 611F – J7 Overcurrent
+- 6120 – J8 Overcurrent
+- 6121 – J1 Overcurrent
+- 6122 – J2 Overcurrent
+- 6123 – J3 Overcurrent
+- 6124 – J4 Overcurrent
+- 6125 – J5 Overcurrent
+- 6126 – J6 Overcurrent
+- 6127 – J7 Overcurrent
+- 6128 - J8 Overcurrent
+Error Description: 
+Current flow through the motor of the corresponding axis exceeded the permitted value.
+The overcurrent error indicates that the robot arm attached to the controller has detected the current needed to drive the joint is in excess of a predefined limit. This error is typically caused by improper setting of the [Mass of payload] setting or by the robot being in contact with an external item such as a safety fence or machine fixture. Whie this error is mostly caused by external factors, it is also possible that a arm can start to brake down over time and start to generate this error due to internal mechanical wear. 
+Symptoms 
+Possible Causes and Related Symptoms : 
+- The error codes are applicable for both the RC5 series and RC7M series robot controllers. Any series robot is capable of generating an overcurrent error. 
+- Robot will motor power on but when attempting to jog a certain joint a JX overcurrent error may generate. 
+- Robot may operate in auto mode for a short period but eventually generate a JX overcurrent error. 
+- The error may be caused by a number of factors including Arm hardware, Controller hardware, Motor encoder cable issue (the cable which connects the arm and controller) the robot crashing into its workspace, and parameter settings within the robot. 
+- Other errors are not likely to generate in tandem with the JX overcurrent error. 
+Possible Causes & Solutions 
+Possible Remedy: 
+- Confirm the end of arm load is not in excess of parameter value & arm capacity 
+- Motor encoder cable broken.
+- Robot is not colliding with any external obstacle. 
+- IPM card failure 
+- Robot internal wiring is damaged 
+- Mechanical failure of drive component in specified joint
+- Motor failure
+Tools and Parts Needed:
+- Full Sized Teaching Pendant
+- #2 Phillips Screwdriver
+- Hex Wrench Set
+- Before attempting any repairs, please extract a backup project from the controller.
+1. 
+Confirm the end of arm load is not in excess of parameter value & arm capacity
+- Identify specifications of tooling (mass of payload, COG).
+- Confirm parameter value [Arm – Aux – Config] confirm parameters 9 through 12
+2. 
+Verify the motor encoder cable is not broken or damaged
+Confirm visually. If the cable is damaged, replace the motor encoder cable. 
+3. 
+Verify the robot is not colliding with any external obstacle. Confirm visually. If the arm is in contact with an external item. jog the robot away from the object and then try to resume operation. 
+4. 
+Verify IPM card operation. Replace the IPM card with spare card, or trade cards within the controller that are the same size. If the error is resolved, or if the error moves to the new IPM card location, the IPM card is the source of the issue. 
+5. 
+Verify no damage to wiring harness inside of robot. Remove arm covers and confirm visually. If the harness is damaged, please contact Denso for support. 
+6. 
+Verify there is no mechanical failure of drive component in specified joint
+Release brake of specified joint and move joint by hand. Check for seizing, inconsistent movement or rough movement. If mechanical failure is detected please contact Denso for support
+7. 
+Motor failure
+Release brake of specified joint and check for seizing or tightness when moving. 
+8. 
+Check controller brake function. 
+Release and set the brake for the motor and listed for an audible "click". An audible click signifies the controller is sending the brake release signal to the joint in question suggesting the arm is the source. If no audible click is detected the controller may not be supplying the brake release signal to the joint in question. Confirm by measuring the voltage on the 2 yellow wires on the motor power connector. The yellow wires should read 24V when the brake is released. If brake release failure is detected, please contact Denso for support. 
+- If the source of the error cannot be determined using the above information please contact Denso for support. Contact information listed below. 
+Verification 
+If you managed to find and resolve the source of the error the robot should be able to jog through its full motion space without generating the overcurrent error. If the error persists, the arm and/or controller should be swapped out with a spare unit. The damaged equipment should be sent to Denso or one of our certified partner companies 
+Additional Resources / Related errors 
+- RC7M How to use the Error Log 
+- RC7M IPM Card 
+- For more information about the RC7 series robot controller please download the RC7 user manual pack. Download the 'RC7M' Manuals with the link below - Denso RC7M Manual Pack 
+Need More Help ? - For additional assistance, contact support@densorobotics.com or visit our online contact form at https://www.densorobotics.com/contact/

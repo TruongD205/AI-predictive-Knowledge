@@ -1,0 +1,9 @@
+If I generated a level 5 error on the controller do I need to reboot? : Knowledge Base
+Modified on Wed, Mar 5, 2025 at 9:29 AM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Response
+If a level 5 error has been generated on your DENSO Robot then you must reboot the controller to clear the error. If the cause of the error has not been rectified before the reboot occurs, it is possible the error will reappear even after rebooting the controller.
+You can find additional error information from the error log
+- RC8 Understanding the Error Log 
+- RC7 Understanding the Error Log 
+You can find more information regarding error levels on our owner's manual: https://www.fa-manuals.denso-wave.com/en/usermanuals/000494/

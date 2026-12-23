@@ -1,0 +1,15 @@
+PacScript color coding not being recognized in Wincaps III program editor : Knowledge Base
+Modified on Wed, Mar 5, 2025 at 9:47 AM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Problem 
+If your PACScript program code in WINCAPS is not showing the desired color scheme (green for comments, blue for commands, etc.), there is an easy solution for this.
+Solution 
+Step 1: 
+Close WinCAPS III along with any other DENSO software that may be running.
+Step 2: 
+Go to the following directory on your PC:
+C:\Users\<yourusername>\AppData\Roaming\DENSO Wave\Wincaps3
+Step 3 
+Identify the PAC.ini file, and delete it.
+Step 4 
+Open WINCAPS like normal, and the software will generate a new PAC.ini file with the corrected data.

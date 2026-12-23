@@ -1,0 +1,845 @@
+{
+  "meta": {
+    "ten_de_tai": "Xây dựng hệ thống truy xuất tri thức ứng dụng AI hỗ trợ xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô",
+    "buoc": 1,
+    "muc_dich": "Bộ bản ghi này chứng minh QUY TRÌNH chuẩn hoá (tài liệu thô -> bản ghi theo schema) chạy được, và cung cấp corpus để luồng thuật toán test truy xuất ngay tuần này. Nó KHÔNG phải dữ liệu sự cố dây chuyền sản xuất.",
+    "can_bao_ve_pham_vi": "Nguồn là tài liệu aftermarket cho bộ phận trên XE (bugi, máy nén điều hoà), không phải thiết bị trên dây chuyền. Dùng để phát triển và đo thuật toán; khi có bản ghi từ thợ/dây chuyền thì thay thế từng batch, pipeline và schema giữ nguyên.",
+    "ngay_soan": "2026-10-22",
+    "nguon_soan": "Trích xuất từ 2 file PDF công khai của DENSO Europe B.V. (assets.denso-am.eu), ngày truy cập 2026-10-22.",
+    "quy_uoc_dich": "Bản dịch tiếng Việt do Qoder (AI) thực hiện ngày 2026-10-22, THUẬT NGỮ CHƯA ĐƯỢC NGƯỜI CÓ CHUYÊN MÔN DUYỆT. Mọi bản ghi ở đây đều trang_thai_duyet = chua_duyet.",
+    "so_luong": 12
+  },
+  "ban_ghi": [
+    {
+      "ma_loi": "SPK-01",
+      "ten_loi": {
+        "vi": "Bugi bám muội carbon (dry carbon fouling)",
+        "en": "Spark plug carbon fouling"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Sứ cách điện và điện cực phủ lớp carbon đen, khô, mềm",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Khởi động kém, đặc biệt khi máy nguội"
+        },
+        {
+          "vi": "Máy rung, mất nổ (misfire) khi tăng tốc hoặc chịu tải nặng"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Hỗn hợp nhiên liệu quá giàu (over-rich)",
+          "do_phoi_bien": "cao",
+          "can_cu": "Sách DENSO xếp nguyên nhân đầu tiên trong mục Possible causes"
+        },
+        {
+          "mo_ta_vi": "Dây cao áp kém, rò điện",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Chọn sai thang nhiệt bugi, loại quá 'lạnh' (heat range too cold)",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Thời điểm đánh lửa bị trễ (retarded timing) hoặc bầu xăng con/cơ cấu khởi động lạnh hỏng — chỉ ở xe đời cũ",
+          "do_phoi_bien": "thap"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Thay bugi đúng mã cho động cơ, kiểm tra bugi còn trong hạn sử dụng hay không"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra điện cực, sứ xem có nứt, vỡ không"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Đọc tình trạng bugi: lớp muội đen khô xác nhận bám carbon, không phải quá nhiệt (sứ trắng)"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Kiểm tra dây cao áp và thời điểm đánh lửa / hệ thống nhiên liệu, vì nguyên nhân nằm ở động cơ chứ không ở bugi"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Thay bugi mới cùng thang nhiệt nếu nguyên nhân đã được loại trừ"
+        }
+      ],
+      "luu_y_tho": [
+        "Nhiều triệu chứng trông như lỗi bugi nhưng thủ phạm là hệ thống khác trên xe — phải kiểm tra hệ thống liên quan trước khi thay bugi",
+        "Ở động cơ phun trực tiếp, muội carbon trên mũi sứ tạo đường rò xuống mass gây mất nổ; bugi nhiều điện cực bên (side electrode) giải quyết bằng cách đưa tia lửa ra xa sứ"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "SPK-05",
+        "SPK-08"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.3 Trouble shooting, trang 65 (PDF trang 67) và mục 10.1 FAQ trang 63",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "Bugi bám muội carbon",
+          "en": "Carbon fouling",
+          "tac_gia": "Qoder (AI)",
+          "ngay": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "ma_loi": "SPK-02",
+      "ten_loi": {
+        "vi": "Bugi bám chì (lead fouling)",
+        "en": "Spark plug lead fouling"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Cặn dạng xỉ màu vàng hoặc vàng nâu trên sứ, hoặc lớp men bóng",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Máy mất nổ khi tăng ga đột ngột hoặc tải nặng"
+        },
+        {
+          "vi": "Vận hành bình thường ở tải nhẹ, không thấy ảnh hưởng"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Dùng xăng có hàm lượng chì cao",
+          "do_phoi_bien": "cao",
+          "can_cu": "Sách DENSO nêu là nguyên nhân duy nhất cho dạng hỏng này"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác nhận loại nhiên liệu đang dùng qua người vận hành"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Thay bugi và đổi nguồn nhiên liệu sạch chì; chỉ thay bugi mà không đổi nhiên liệu thì lỗi lặp lại"
+        }
+      ],
+      "luu_y_tho": [
+        "Dấu hiệu phân biệt với bám carbon: muội chì có màu vàng/nâu và bóng, carbon thì đen khô"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.3 Trouble shooting, Lead fouling",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "Bugi bám chì",
+          "en": "Lead fouling",
+          "tac_gia": "Qoder (AI)",
+          "ngay": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "ma_loi": "SPK-03",
+      "ten_loi": {
+        "vi": "Bugi quá nhiệt (overheating)",
+        "en": "Spark plug overheating"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Sứ cách điện trắng bất thường, có cặn đen nhỏ",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Điện cực bị mòn sớm hoặc chảy"
+        },
+        {
+          "vi": "Mất công suất, rõ nhất khi chạy tốc độ cao / tải nặng"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Bugi siết không đủ lực, tiếp xúc kém nên không truyền nhiệt được ra nắp máy",
+          "do_phoi_bien": "cao",
+          "can_cu": "DENSO xếp đầu tiên trong Possible causes"
+        },
+        {
+          "mo_ta_vi": "Động cơ làm mát kém",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Chọn sai thang nhiệt, loại quá 'nóng' (heat range too hot)",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Kích nổ (detonation) dữ dội",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Thời điểm đánh lửa quá sớm (advanced) — xe đời cũ chỉnh được",
+          "do_phoi_bien": "thap"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Kiểm tra mô-men siết của bugi, siết lại theo bảng lực trong sách (ví dụ M14: 20-30 Nm)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra hệ thống làm mát của động cơ"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Đối chiếu thang nhiệt bugi đang dùng với mức công suất/chế độ chạy thực tế"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Kiểm tra hiện tượng kích nổ / thời điểm đánh lửa"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Thay bugi có thang nhiệt phù hợp; sứ đã trắng và điện cực chảy thì không dùng tiếp"
+        }
+      ],
+      "luu_y_tho": [
+        "Quá nhiệt để lại dấu trên bugi, nhưng chỉ thay bugi thì không hết — nguồn gốc nằm ở động cơ"
+      ],
+      "an_toan": [
+        "Bugi hỏng do quá nhiệt có thể dẫn tới pre-ignition và làm hỏng động cơ (mục 10.2)"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "SPK-04",
+        "SPK-06"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.3 Trouble shooting, Overheating",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "SPK-04",
+      "ten_loi": {
+        "vi": "Bugi cháy/nóng chảy điện cực do pre-ignition",
+        "en": "Pre-ignition damage: melted or burned electrodes"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Điện cực trung tâm và/hoặc điện cực nối đất bị chảy, cháy, phồng rộp (blistered)",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Động cơ có tiếng kích nổ, công suất tụt nhanh"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Đầu bugi quá nóng do chọn sai thang nhiệt",
+          "do_phoi_bien": "cao",
+          "can_cu": "Mục 10.1 FAQ Liệt kê là nguyên nhân (1)"
+        },
+        {
+          "mo_ta_vi": "Xu-páp thải không được làm mát đủ",
+          "do_phoi_bien": "trung",
+          "can_cu": "FAQ nguyên nhân (2)"
+        },
+        {
+          "mo_ta_vi": "Cặn carbon còn nóng đỏ từ chu trình cháy trước",
+          "do_phoi_bien": "trung",
+          "can_cu": "FAQ nguyên nhân (3)"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Dừng sử dụng bugi đã chảy điện cực, thay bugi mới"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra thang nhiệt: động cơ công suất cao cần số thang nhiệt cao hơn"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Kiểm tra làm mát xu-páp thải và lượng cặn carbon trong buồng đốt"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Không chỉnh hở điện cực trên bugi platinum/iridium/Twin Tip — điện cực mảnh rất dễ hỏng"
+        }
+      ],
+      "luu_y_tho": [
+        "Pre-ignition khác với kích nổ thường: hỗn hợp tự cháy TRƯỚC khi có tia lửa, thường do bề mặt nóng trong buồng đốt"
+      ],
+      "an_toan": [
+        "Pre-ignition/knock có thể gây hỏng động cơ nghiêm trọng (mục 10.1)"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "SPK-03"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.3 Trouble shooting Pre-ignition + mục 10.1 FAQ 'What is pre-ignition?'",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "SPK-06",
+      "ten_loi": {
+        "vi": "Siết bugi sai lực (thiếu hoặc quá mô-men)",
+        "en": "Incorrect spark plug tightening torque"
+      },
+      "nhom_thiet_bi": "Bugi / lắp ráp",
+      "dau_hieu": [
+        {
+          "vi": "Thiếu lực: rò khí, mất áp suất buồng đốt khi nén và nổ"
+        },
+        {
+          "vi": "Thiếu lực kéo dài: bugi rung lỏng, nhiệt tăng do không truyền được ra nắp máy"
+        },
+        {
+          "vi": "Quá lực: thân bugi bị kéo giãn, sứ cách điện nứt/vỡ"
+        },
+        {
+          "vi": "Sứ vỡ gây rò tia lửa, hoặc bugi quá nhiệt dẫn tới pre-ignition"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Không dùng tuốc-năng lực, siết theo cảm giác",
+          "do_phoi_bien": "cao",
+          "can_cu": "Sách dành riêng một cảnh báo warranty cho việc này"
+        },
+        {
+          "mo_ta_vi": "Bôi mỡ vào ren rồi siết theo lực khuyến nghị -> thực tế quá lực",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Không biết bảng lực theo cỡ ren (M8 đến M18)",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định cỡ ren bugi, tra bảng mô-men (M12: 15-20 Nm; M14: 20-30 Nm; M14 vòng đệm thép không gỉ: siết thêm 2/3 vòng với bugi mới)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Đặt bugi thẳng ren, vặn bằng tay tới khi tiếp xúc đều"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Siết bằng tuốc-năng lực đúng cỡ socket theo giá trị khuyến nghị"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Nếu không có tuốc-năng lực thì dùng góc siết thay thế (bugi mới 1/2-1 vòng, bugi dùng lại 1/12 vòng)"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Lắp lại coil/dây bugi, kiểm tra ngậm hết vào đầu sứ"
+        }
+      ],
+      "luu_y_tho": [
+        "DENSO khuyến cáo KHÔNG bôi mỡ lên ren; trừ vài ngoại lệ (xe nâng chạy LPG) thì bugi được bôi sẵn từ nhà máy",
+        "Siết sai lực là mất bảo hành bugi"
+      ],
+      "an_toan": [
+        "Sứ vỡ có thể gây rò tia lửa cao áp",
+        "Bugi lỏng/quá lực có thể dẫn tới hỏng động cơ"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "SPK-03"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.2 Correct installation of spark plugs + bảng Fig 10.5, trang 64 (PDF trang 66)",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "SPK-08",
+      "ten_loi": {
+        "vi": "Bugi bình thường (dùng làm mốc đối chiếu, không phải lỗi)",
+        "en": "Normal spark plug condition — reference state"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Lớp cặn màu xám nhạt hoặc vàng nâu, điện cực mòn nhẹ",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Có thể thấy vệt corona (corona stain), đặc biệt khi dùng điện áp cao — là bình thường"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Không có lỗi; đây là trạng thái tham chiếu để so với các dạng hỏng khác",
+          "do_phoi_bien": "cao",
+          "can_cu": "Mục 10.3 liệt kê 'Normal operation' làm hạng mục đầu"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Ghi nhận là bình thường, không thay bugi; tiếp tục kiểm tra hệ thống khác nếu máy vẫn chạy kém"
+        }
+      ],
+      "luu_y_tho": [
+        "Bản ghi này có giá trị với thuật toán: nó dạy hệ thống trả lời 'không phải lỗi bugi' thay vì cố gán một nguyên nhân — đây là cơ sở để đặt ngưỡng từ chối (refusal threshold)"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.3 Trouble shooting, Normal operation + ghi chú Fig 10.6",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "ACO-01",
+      "ten_loi": {
+        "vi": "Máy nén điều hoà bị bó do dùng sai loại dầu (dầu đa dụng PAO/khoáng thay vì PAG)",
+        "en": "A/C compressor seizure due to universal / wrong oil"
+      },
+      "nhom_thiet_bi": "Máy nén điều hoà ô tô",
+      "dau_hieu": [
+        {
+          "vi": "Máy nén bó, không quay được"
+        },
+        {
+          "vi": "Mòn nhanh bất thường, tuổi thọ máy nén giảm"
+        },
+        {
+          "vi": "Pháp định: xác nhận qua nhãn nhận dạng trên thân/sau máy nén xem loại dầu yêu cầu"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Garage đổ dầu đa dụng (universal oil, gốc PAO hoặc khoáng) thay vì dầu PAG tổng hợp",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bản tin DENSO: thiếu bôi trơn do dầu đa dụng là nguyên nhân hỏng máy nén PHỔ BIẾN THỨ HAI; 1/4 số yêu cầu bảo hành là do không dùng đúng PAG"
+        },
+        {
+          "mo_ta_vi": "Trộn lẫn hai loại dầu; PAO không trộn tốt với PAG và với gas R134a/R1234yf",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bản tin nêu trực tiếp: PAO-oils do not mix well with PAG-oils and with refrigerant R134a or R1234yf, leading to poor lubrication and increased wear"
+        },
+        {
+          "mo_ta_vi": "Độ nhớt khác nhau tạo màng dầu mỏng hơn giữa xy-lanh và piston",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Đọc nhãn nhận dạng trên máy nén (đặt ở phía sau hoặc bên hông) để lấy đúng loại dầu"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Đối chiếu thêm số liệu của hãng xe — lượng dầu trên nhãn máy nén mới có thể KHÁC với thông số xe"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Chỉ nạp dầu được hãng xe hoặc hãng máy nén phê duyệt; không dùng dầu đa dụng/dầu tổng hợp nhiều cấp"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Nếu nghi đã đổ sai dầu: xả, xúc rửa hệ thống và nạp lại đúng loại trước khi lắp máy nén mới"
+        }
+      ],
+      "luu_y_tho": [
+        "Dầu đa dụng hay được garage ưa dùng vì tiện, nên đây là lỗi 'thói quen' chứ không phải lỗi kỹ năng — đúng loại tri thức mà kho này phải bắt được"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "ACO-02"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Troubleshooting: Compressor Oil — All you need to know (Beware of Universal Oil!), trang 1",
+        "url": "https://assets.denso-am.eu/production/attachments/AC-Compressor-Oil-Troubleshooting-Bulletin-English.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "ACO-02",
+      "ten_loi": {
+        "vi": "Nạp thừa dầu khi thay máy nén, hệ thống bị overcharge",
+        "en": "Overcharged compressor oil after replacement"
+      },
+      "nhom_thiet_bi": "Máy nén điều hoà ô tô",
+      "dau_hieu": [
+        {
+          "vi": "Lạnh kém sau khi bảo dưỡng điều hoà"
+        },
+        {
+          "vi": "Thợ có đổ thêm màu dò rỉ (UV dye) -> cũng tính vào lượng dầu nạp"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Không đo và trừ lượng dầu còn lại trong máy nén cũ trước khi nạp máy mới",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bản tin đặt đây là 'Essential action when removing a compressor'"
+        },
+        {
+          "mo_ta_vi": "Không xả hết dầu lẫn gas khi thu gas, dẫn tới tính sai",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Sau khi thu gas: xả dầu lẫn trong gas tại trạm bảo dưỡng và ĐO CHÍNH XÁC thể tích; lượng đó phải được nạp bù lại khi nạp gas"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Tháo máy nén cũ, xả dầu và đo lượng theo đúng trình tự trong hướng dẫn lắp máy nén"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Kiểm chứng: chỉ xả khoảng 30-50% tổng lượng dầu. Ngoài dải này là nghi ngờ tính sai"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Tính lượng dầu cần lấy ra khỏi máy mới: C = A - B (A = dầu trong máy nén mới, B = dầu đo được từ máy cũ). Ví dụ 120 - 50 = 70 cm³"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Chỉ nạp thêm dầu khi thật sự cần (một mã số dùng chung cho vòng điều hoà một dàn/khai hai dàn, hoặc lượng dầu máy mới khác thông số xe); nạp vào dàn ngưng/hút ẩm/dàn hai, TUYỆT ĐỐI không rót thẳng vào máy nén"
+        }
+      ],
+      "luu_y_tho": [
+        "Luân chuyển dầu trong hệ thống khi dừng máy (giá trị tham khảo): máy nén 50%, dàn bay hơi 20%, dàn ngưng 10%, bình hút ẩm 10%, ống 10% — mức nạp 30-50%"
+      ],
+      "an_toan": [
+        "Chỉ dung nạp tối đa 3-5 cm³ màu dò rỉ UV cho hệ thống lượng gas tới 1000 gram"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "ACO-01",
+        "ACO-03"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Troubleshooting: Compressor Oil, mục 'Ensure the correct amount of oil is used', trang 2",
+        "url": "https://assets.denso-am.eu/production/attachments/AC-Compressor-Oil-Troubleshooting-Bulletin-English.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "ACO-03",
+      "ten_loi": {
+        "vi": "Máy nén mới hỏng khi khởi động vì dầu chưa phân bố đều",
+        "en": "Damage at start-up because oil was not distributed"
+      },
+      "nhom_thiet_bi": "Máy nén điều hoà ô tô",
+      "dau_hieu": [
+        {
+          "vi": "Máy nén phát tiếng kêu/kẹt ngay khi khởi động sau khi xúc rửa hệ thống"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Lắp máy nén mới sau khi xúc rửa nhưng không xoay đều bằng tay để dầu phủ các chi tiết trước khi chạy",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bản tin ghi rõ bước này là để 'avoid damage when the compressor starts moving or during start-up'"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Nếu hệ thống đã được xúc rửa: máy nén DENSO nguyên bộ đã nạp đủ dầu đúng loại, lắp trực tiếp"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Xoay máy nén bằng tay có chủ đích, nhiều vòng, để dầu phân bố đều"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Khởi động và kiểm tra lưu lượng dầu trở về máy nén (đặc biệt khi có nhiều dàn bay hơi)"
+        }
+      ],
+      "luu_y_tho": [
+        "Xúc rửa hệ thống xong còn tồn dung môi trong máy nén cũ có thể ăn mòn chi tiết bên trong — phải nạp dầu máy mới NGAY trước khi lắp"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "ACO-02"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Troubleshooting: Compressor Oil, mục 'Compressor installation tips', trang 2",
+        "url": "https://assets.denso-am.eu/production/attachments/AC-Compressor-Oil-Troubleshooting-Bulletin-English.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "ACO-04",
+      "ten_loi": {
+        "vi": "Dầu máy nén lẫn theo gas khi thu gas, mất dầu mà thợ không biết",
+        "en": "Oil lost with recovered refrigerant"
+      },
+      "nhom_thiet_bi": "Máy nén điều hoà ô tô",
+      "dau_hieu": [
+        {
+          "vi": "Sau khi thu gas, lượng dầu trong hệ thống ít hơn dự kiến"
+        },
+        {
+          "vi": "Máy nén chạy khô, mòn nhanh"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Khi tháo gas, một phần dầu hòa theo gas và bị lấy ra khỏi hệ thống; thợ bỏ qua bước đo phần dầu này",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bản tin nêu là bước 1 trong 'Essential action when removing a compressor'"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Tại trạm thu gas, xả phần dầu lẫn trong gas"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Đo chính xác thể tích dầu vừa xả"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Nạp đúng phần dầu đó trở lại vòng lạnh khi nạp gas"
+        }
+      ],
+      "luu_y_tho": [
+        "Đây là lỗi quy trình (quên bước), không phải lỗi thiết bị — phân biệt loại này ngay từ Bước 1 sẽ giúp hệ thống trả lời đúng giọng"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "ACO-02"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Troubleshooting: Compressor Oil, bước 1 'After recovery of refrigerant', trang 2",
+        "url": "https://assets.denso-am.eu/production/attachments/AC-Compressor-Oil-Troubleshooting-Bulletin-English.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "SPK-05",
+      "ten_loi": {
+        "vi": "Máy mất nổ cục bộ ở động cơ phun trực tiếp do rò tia lửa trên sứ",
+        "en": "Misfire on direct-injection engine caused by carbon bridge on insulator"
+      },
+      "nhom_thiet_bi": "Bugi / hệ thống đánh lửa",
+      "dau_hieu": [
+        {
+          "vi": "Máy rung, mất nổ một xy-lanh, rõ khi tăng tốc"
+        },
+        {
+          "vi": "Mũi sứ cách điện có muội carbon",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Trên bugi một điện cực: không thấy tia lửa giữa hai điện cực"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Ở động cơ phun trực tiếp, hỗn hợp gần bugi cục bộ rất giàu -> sinh carbon trên sứ; carbon tạo đường dẫn điện xuống mass, tia lửa đi tắt thay vì nhảy giữa điện cực",
+          "do_phoi_bien": "cao",
+          "can_cu": "Giải thích trong mục 10.1 FAQ về side electrode, có hình Fig 10.3a"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Tháo bugi, quan sát mũi sứ: có muội đen là nghi ngờ đường rò"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra dây cao áp/coil vì triệu chứng trùng nhau"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Với động cơ phun trực tiếp, cân nhắc dùng bugi có điện cực bên (side electrode) để đưa tia lửa ra xa sứ; nhiệt từ bugi nhiều điện cực bên còn đốt sạch carbon ở chu kỳ sau"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Không tự chỉnh hở điện cực trên bugi platinum/iridium/Twin Tip"
+        }
+      ],
+      "luu_y_tho": [
+        "Bugi nhiều điện cực nối đất được hãng ưu tiên cho tuổi thọ, không phải cho hiệu suất; đổi sang một điện cực thì tăng hiệu suất nhưng giảm tuổi thọ"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "SPK-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Spark Plug Manual English, mục 10.1 FAQ 'What is the difference between side-electrodes and multi ground electrodes?' + Fig 10.3, Fig 10.4",
+        "url": "https://assets.denso-am.eu/production/attachments/Spark-Plug-Manual-English_v2.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    },
+    {
+      "ma_loi": "ACO-05",
+      "ten_loi": {
+        "vi": "Dầu máy nén không chịu được áp/nhiệt, tuần hoàn dầu kém",
+        "en": "Oil not pressure/temperature resistant, poor circulation"
+      },
+      "nhom_thiet_bi": "Máy nén điều hoà ô tô",
+      "dau_hieu": [
+        {
+          "vi": "Tuần hoàn dầu trong vòng lạnh không bình thường"
+        },
+        {
+          "vi": "Rò gas nhiều hơn ở các joint cao su, nối ống"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Chất lượng dầu kém/khác loại: dầu máy nén phải chịu được áp suất và nhiệt độ trong mọi điều kiện vận hành, dầu kém thì mất khả năng này",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bản tin nêu yêu cầu ngay ở phần mở đầu"
+        },
+        {
+          "mo_ta_vi": "Màng dầu bảo vệ joint cao su không đủ -> lượng gas rò ra ngoài tăng",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định ba chức năng dầu phải làm: bôi trơn, làm mát chi tiết chuyển động, bảo vệ joint cao su"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Chỉ dùng dầu được hãng xe hoặc hãng máy nén phê duyệt"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Không dùng dầu đa dụng/dầu nhiều cấp (multi-grade)"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Kiểm tra nhãn máy nén và số liệu hãng xe trước khi ra quyết định nạp loại nào/bao nhiêu"
+        }
+      ],
+      "luu_y_tho": [
+        "Máy nén DENSO giao nguyên bộ đã nạp sẵn đúng loại dầu — nếu lắp mà không chắc thì đừng nạp thêm"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "lien_quan": [
+        "ACO-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Troubleshooting: Compressor Oil, phần mở đầu 'The purpose of compressor oil', trang 1",
+        "url": "https://assets.denso-am.eu/production/attachments/AC-Compressor-Oil-Troubleshooting-Bulletin-English.pdf",
+        "ngay_truy_cap": "2026-10-22"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet"
+    }
+  ]
+}

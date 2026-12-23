@@ -1,0 +1,1436 @@
+[
+ {
+  "file": "60001130997-rc7m-controller-ipm-card-replacement",
+  "chars": 10026,
+  "score": 11,
+  "title": "RC7M Controller IPM Card Replacement"
+ },
+ {
+  "file": "60001646860-how-to-determine-age-of-encoder-batteries",
+  "chars": 6531,
+  "score": 11,
+  "title": "How to Determine Age of DENSO Robot Encoder Backup batteries"
+ },
+ {
+  "file": "60001107843-troubleshooting-denso-robot-rc7-series-encoder-system-down-failure-errors-641x",
+  "chars": 6455,
+  "score": 11,
+  "title": "Denso Robot RC7 Encoder System Down Failure"
+ },
+ {
+  "file": "60001147271-rc8-understanding-the-error-log",
+  "chars": 3365,
+  "score": 11,
+  "title": "RC8 Understanding the Error Log"
+ },
+ {
+  "file": "60001137308-rc7-understanding-the-error-log",
+  "chars": 3263,
+  "score": 11,
+  "title": "RC7 Understanding the Error Log"
+ },
+ {
+  "file": "60001114905-encoder-system-down-failure",
+  "chars": 2160,
+  "score": 11,
+  "title": "DENSO RC8 Encoder System Down"
+ },
+ {
+  "file": "60001139958-time-to-change-the-controller-backup-battery",
+  "chars": 1745,
+  "score": 11,
+  "title": "Time to change the controller backup battery"
+ },
+ {
+  "file": "60001115777-i-o-device-changed",
+  "chars": 2033,
+  "score": 10,
+  "title": "I/O Device Changed"
+ },
+ {
+  "file": "60000698232-encoder-reference-position-error-2af1",
+  "chars": 1950,
+  "score": 10,
+  "title": "Encoder reference position error - 2AF1"
+ },
+ {
+  "file": "60001130122-driver-unit-capacity-abnormal",
+  "chars": 1922,
+  "score": 10,
+  "title": "Driver Unit Capacity Abnormal"
+ },
+ {
+  "file": "60001119281-power-module-capacity-failure",
+  "chars": 1609,
+  "score": 10,
+  "title": "Power Module Capacity Failure"
+ },
+ {
+  "file": "60000698814-orin-2-adding-bcapclient-h-include-path-to-visual-studio-project",
+  "chars": 1854,
+  "score": 9,
+  "title": "DENSO robotics - Adding ORiN2 bCAPClient.h Include path to Visual Studio Project"
+ },
+ {
+  "file": "60000698813-orin-2-adding-cao-i-c-include-path-to-visual-studio-project",
+  "chars": 1805,
+  "score": 9,
+  "title": "DENSO robotics - Adding ORiN2 CAO_i.c Include path to Visual Studio Project"
+ },
+ {
+  "file": "60000698808-orin-2-adding-bcapclient-reference-to-visual-studio-project",
+  "chars": 1647,
+  "score": 9,
+  "title": "DENSO robot Adding ORiN 2 bCAPClient Reference to Visual Studio Project"
+ },
+ {
+  "file": "60000698818-orin-2-adding-caorcw-reference-to-visual-studio-project",
+  "chars": 1629,
+  "score": 9,
+  "title": "DENSO robotics - Adding ORiN2 CaoRCW Reference to Visual Studio Project"
+ },
+ {
+  "file": "60000698230-not-executable-due-to-fatal-error-27a6",
+  "chars": 1228,
+  "score": 9,
+  "title": "Not executable due to fatal error - 27A6"
+ },
+ {
+  "file": "60000698241-rc7-error-21bf-not-executable-while-robot-is-suspended-",
+  "chars": 576,
+  "score": 9,
+  "title": "Troubleshooting RC7 Error 21BF &quot;Not executable while robot is suspended&quot;"
+ },
+ {
+  "file": "60000698627-orin-2-programming-in-python-3-bcap-packets-",
+  "chars": 11908,
+  "score": 8,
+  "title": "DENSO robotics - Programming in Python 3 (ORiN 2 bCAP Packets)"
+ },
+ {
+  "file": "60001147277-denso-robot-rc8-a-overcurrent-troubleshooting",
+  "chars": 7471,
+  "score": 8,
+  "title": "Overcurrent errors on RC8(A)"
+ },
+ {
+  "file": "60001130995-denso-robot-rc7m-overcurrent-troubleshooting",
+  "chars": 5574,
+  "score": 8,
+  "title": "Overcurrent errors on RC7"
+ },
+ {
+  "file": "60000700859-rc8-rc8a-rc9-palletizing-applications",
+  "chars": 5128,
+  "score": 8,
+  "title": "RC8/RC8A/RC9 Palletizing – Applications"
+ },
+ {
+  "file": "60001635442-how-to-login-to-a-denso-rc8-rc8a-robot-controller-using-a-pendant",
+  "chars": 3628,
+  "score": 8,
+  "title": "How to Login to Denso Robot RC8(A) controller"
+ },
+ {
+  "file": "60000698513-vs-6556-6577-robot-calibration-calset",
+  "chars": 2645,
+  "score": 8,
+  "title": "VS-6556 / 6577 Robot Calibration (CALSET)"
+ },
+ {
+  "file": "60000698284-resetting-encoder-rc8-rc8a-",
+  "chars": 1966,
+  "score": 8,
+  "title": "Resetting Encoder (RC8 / RC8A)"
+ },
+ {
+  "file": "60001082418-rc7-encoder-counter-error",
+  "chars": 968,
+  "score": 8,
+  "title": "RC7 Encoder Counter Error"
+ },
+ {
+  "file": "60000698512-extended-joint-option-for-rc8-rc8a",
+  "chars": 5652,
+  "score": 7,
+  "title": "DENSO robotics Extended-Joint Option for RC8/RC8A"
+ },
+ {
+  "file": "60000700784-rockwell-aoi-2-0-controller-setup",
+  "chars": 3855,
+  "score": 7,
+  "title": "Rockwell AOI 2.0 - Controller setup on DENSO robot controller"
+ },
+ {
+  "file": "60000721809-hm-series-robot-calibration-calset-",
+  "chars": 2970,
+  "score": 7,
+  "title": "DENSO robotics HM series robot arm calibration (CALSET)"
+ },
+ {
+  "file": "60000698231-replacing-memory-backup-battery-rc7-rc7m",
+  "chars": 2608,
+  "score": 7,
+  "title": "Replacing  Memory backup battery (RC7/RC7M)"
+ },
+ {
+  "file": "60000855433-hs-series-robot-calibration-calset-",
+  "chars": 2452,
+  "score": 7,
+  "title": "HS Series- Robot Calibration (CALSET)"
+ },
+ {
+  "file": "60000698287-8350200b-field-network-communication-has-not-been-established-",
+  "chars": 2367,
+  "score": 7,
+  "title": "DENSO RC8 robot controller error 8350200B field network"
+ },
+ {
+  "file": "60000825689-hsr-series-robot-calibration-calset-",
+  "chars": 2311,
+  "score": 7,
+  "title": "HSR Series - Robot Calibration (CALSET)"
+ },
+ {
+  "file": "60000698598-vm-series-encoder-battery-replacement",
+  "chars": 2163,
+  "score": 7,
+  "title": "VM Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698613-vs-6556-6577-robot-encoder-battery-replacement",
+  "chars": 2125,
+  "score": 7,
+  "title": "VS-6556/6577 Robot Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698291-robot-not-responding-errors-83400042-and-85491006-rc8-rc8a-",
+  "chars": 1915,
+  "score": 7,
+  "title": "DENSO Robot controller errors RC8/RCA 83400042 and 85491006"
+ },
+ {
+  "file": "60000698594-vp-series-encoder-battery-replacement",
+  "chars": 1890,
+  "score": 7,
+  "title": "VP Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698281-robot-controller-battery-replacement-for-the-internal-clock-rc8-rc8a",
+  "chars": 1831,
+  "score": 7,
+  "title": "Robot Controller Battery Replacement for the Internal Clock (RC8/RC8A)"
+ },
+ {
+  "file": "60000698282-issues-with-brand-new-rc8a",
+  "chars": 1719,
+  "score": 7,
+  "title": "Issues with brand new RC8A"
+ },
+ {
+  "file": "60000698299-error-command-speed-limit-error",
+  "chars": 1719,
+  "score": 7,
+  "title": "Error: Command speed limit error"
+ },
+ {
+  "file": "60000698592-xr-series-encoder-battery-replacement",
+  "chars": 1507,
+  "score": 7,
+  "title": "XR Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000824176-how-to-write-a-variable-to-a-plc",
+  "chars": 1382,
+  "score": 7,
+  "title": "How to Write a Variable to a PLC"
+ },
+ {
+  "file": "60000698288-error-83501024-failed-to-take-arm-semaphore",
+  "chars": 1372,
+  "score": 7,
+  "title": "Error: Failed to take arm semaphore"
+ },
+ {
+  "file": "60001137304-disconnected-bus-off-state",
+  "chars": 1277,
+  "score": 7,
+  "title": "Disconnected/Bus-off state"
+ },
+ {
+  "file": "60000698296-error-8150202c-specified-field-network-device-does-not-exist-for-rc8-rc8a-",
+  "chars": 1139,
+  "score": 7,
+  "title": "DENSO RC8 controller error 8150202C troubleshooting guide"
+ },
+ {
+  "file": "60000698236-resetting-encoder-rc7-rc7m-",
+  "chars": 808,
+  "score": 7,
+  "title": "Resetting Encoder (RC7 / RC7M)"
+ },
+ {
+  "file": "60000697439-pacscript-color-coding-not-being-recognized-in-wincaps-iii-program-editor",
+  "chars": 657,
+  "score": 7,
+  "title": "PacScript color coding not being recognized in Wincaps III program editor"
+ },
+ {
+  "file": "60000702892-guide-on-using-the-terminal-commands-rosservice",
+  "chars": 15299,
+  "score": 6,
+  "title": "Guide on Using the Terminal Commands: ROSSERVICE"
+ },
+ {
+  "file": "60001646839-how-to-find-the-model-and-serial-on-denso-robot-equipment",
+  "chars": 10466,
+  "score": 6,
+  "title": "How to find Denso Robot Serial #"
+ },
+ {
+  "file": "60000700861-panel-screens-applications",
+  "chars": 9782,
+  "score": 6,
+  "title": "Panel Screens - Applications"
+ },
+ {
+  "file": "60000879081-vs-068-087-robot-calibration-standard-flange-",
+  "chars": 7988,
+  "score": 6,
+  "title": "VS-068/087 Robot Calibration (Standard Flange)"
+ },
+ {
+  "file": "60000702964-guide-on-using-the-terminal-commands-rostopic",
+  "chars": 6910,
+  "score": 6,
+  "title": "Guide on Using the Terminal Commands: ROSTOPIC"
+ },
+ {
+  "file": "60000853724-vs-050-060-robot-calibration-communication-interface-flange-a-",
+  "chars": 4358,
+  "score": 6,
+  "title": "VS-050/060 Robot Calibration (Communication Interface Flange-A)"
+ },
+ {
+  "file": "60000698812-orin-2-programming-in-visual-c-c-bcap-packets-",
+  "chars": 4284,
+  "score": 6,
+  "title": "DENSO robotics - Programming in Visual C/C++ (ORiN 2 bCAP Packets)"
+ },
+ {
+  "file": "60000700800-rockwell-aoi-2-0-basic-usage",
+  "chars": 4155,
+  "score": 6,
+  "title": "Rockwell AOI 2.0 - Basic Usage on DENSO robot controller"
+ },
+ {
+  "file": "60000879876-vs-068-087-robot-calibration-communication-interface-flange-a-",
+  "chars": 4108,
+  "score": 6,
+  "title": "VS-068/087 Robot Calibration (Communication Interface Flange-A)"
+ },
+ {
+  "file": "60000702738-installing-the-cobotta-driver",
+  "chars": 3967,
+  "score": 6,
+  "title": "Installing the COBOTTA Driver"
+ },
+ {
+  "file": "60000702845-introduction",
+  "chars": 3856,
+  "score": 6,
+  "title": "Introduction"
+ },
+ {
+  "file": "60000879916-vs-050-060-robot-calibration-standard-flange-",
+  "chars": 3688,
+  "score": 6,
+  "title": "VS050/060 Robot Calibration (Standard Flange)"
+ },
+ {
+  "file": "60000879924-vs-050-060-robot-calibration-clean-room-type-robot-",
+  "chars": 3552,
+  "score": 6,
+  "title": "VS050/060 Robot Calibration (Clean Room Type Robot)"
+ },
+ {
+  "file": "60000700013-orin-2-programming-in-c-bcap-packets-",
+  "chars": 3542,
+  "score": 6,
+  "title": "DENSO robotics - Programming in C# (ORiN 2 bCAP Packets)"
+ },
+ {
+  "file": "60000698276-how-to-setup-ethernet-ip-rockwell-example-",
+  "chars": 3468,
+  "score": 6,
+  "title": "How to Setup Ethernet/IP on DENSO robot controller (Rockwell Example)"
+ },
+ {
+  "file": "60000879877-vs-068-087-robot-calibration-dust-splash-proof-protected-type-",
+  "chars": 3437,
+  "score": 6,
+  "title": "VS068/087 Robot Calibration (Dust-&amp; Splash-proof, W7)"
+ },
+ {
+  "file": "60000879878-vs-068-087-robot-calibration-clean-room-type-robot-",
+  "chars": 3323,
+  "score": 6,
+  "title": "VS-068/087 Robot Calibration (Clean Room Type Robot)"
+ },
+ {
+  "file": "60000700793-rockwell-aoi-2-0-create-and-setup-studio-5000-project",
+  "chars": 2860,
+  "score": 6,
+  "title": "Rockwell AOI 2.0 - Create and setup Studio 5000 project to use with DENSO robot controller"
+ },
+ {
+  "file": "60000717752-denso-rc9-to-rockwell-plc-communication-setup-using-ethernet-ip",
+  "chars": 2649,
+  "score": 6,
+  "title": "Denso RC9 to Rockwell PLC communication setup using ethernet IP"
+ },
+ {
+  "file": "60000700014-orin-2-programming-in-vb-net-bcap-packets-",
+  "chars": 2566,
+  "score": 6,
+  "title": "DENSO robotics - Programming in VB .NET (ORiN 2 bCAP Packets)"
+ },
+ {
+  "file": "60000717745-how-to-setup-vl-initial-setting-data",
+  "chars": 2530,
+  "score": 6,
+  "title": "How to setup DENSO VL robot arm initial setting data"
+ },
+ {
+  "file": "60000735485-vp6242-robot-calibration-calset-",
+  "chars": 2484,
+  "score": 6,
+  "title": "DENSO robot VP6242 robot arm calibration (CALSET)"
+ },
+ {
+  "file": "60000739875-vp5243-robot-calibration-calset-",
+  "chars": 2371,
+  "score": 6,
+  "title": "DENSO robot VP5243 robot arm Calibration (CALSET)"
+ },
+ {
+  "file": "60000698514-hs-series-encoder-battery-replacement",
+  "chars": 2352,
+  "score": 6,
+  "title": "HS Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698516-hm-series-encoder-battery-replacement",
+  "chars": 2234,
+  "score": 6,
+  "title": "HM Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698603-hsr-series-encoder-battery-replacement",
+  "chars": 2058,
+  "score": 6,
+  "title": "HSR Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000698605-vs-series-encoder-battery-replacement",
+  "chars": 2055,
+  "score": 6,
+  "title": "VS Series Encoder Battery Replacement"
+ },
+ {
+  "file": "60000805506-xr-series-robot-calibration-calset-",
+  "chars": 1903,
+  "score": 6,
+  "title": "XR Series - Robot Calibration (CALSET)"
+ },
+ {
+  "file": "60000698235-how-to-replace-io-ic-chip-on-rc7m-controller",
+  "chars": 1246,
+  "score": 6,
+  "title": "How to Replace IO IC chip on RC7M Controller"
+ },
+ {
+  "file": "60000717747-how-to-clear-rc9-sto-error-81501078",
+  "chars": 958,
+  "score": 6,
+  "title": "How to clear RC9 robot controlelr STO error 81501078"
+ },
+ {
+  "file": "60000698298-error-operation-panel-main-page-main-pns-is-not-found",
+  "chars": 843,
+  "score": 6,
+  "title": "Error: Operation panel main page (Main.pns) is not found"
+ },
+ {
+  "file": "60000714738-evp2-with-cobotta-how-to-use-evp2",
+  "chars": 10353,
+  "score": 5,
+  "title": "EVP2 with Cobotta - How to use EVP2"
+ },
+ {
+  "file": "60000698809-orin-2-programming-in-c-cao-engine-",
+  "chars": 10147,
+  "score": 5,
+  "title": "DENSO robotics - Programming in C# (ORiN2 CAO Engine)"
+ },
+ {
+  "file": "60000698815-orin-2-programming-in-vb-net-cao-engine-",
+  "chars": 9405,
+  "score": 5,
+  "title": "DENSO robotics - Programming in VB .NET (ORiN 2 CAO Engine)"
+ },
+ {
+  "file": "60000698811-orin-2-programming-in-visual-basic-cao-engine-",
+  "chars": 8279,
+  "score": 5,
+  "title": "DENSO robotics - Programming in Visual Basic (ORiN 2 CAO Engine)"
+ },
+ {
+  "file": "60000698631-orin2-overview",
+  "chars": 7005,
+  "score": 5,
+  "title": "DENSO robotics -  ORiN2 Middleware Overview"
+ },
+ {
+  "file": "60001124702-how-to-simulate-extra-axis-movement-in-wincaps-iii",
+  "chars": 5563,
+  "score": 5,
+  "title": "How to simulate extra axis movement in WinCAPS III"
+ },
+ {
+  "file": "60000697437-how-to-create-a-new-project-in-wincaps-iii",
+  "chars": 4808,
+  "score": 5,
+  "title": "How to create a new Project in WINCAPS III"
+ },
+ {
+  "file": "60000698279-fieldbus-list-of-i-o-commands",
+  "chars": 4728,
+  "score": 5,
+  "title": "DENSO fieldbus option overview"
+ },
+ {
+  "file": "60000697443-cobotta-version-upgrade-function-procedure",
+  "chars": 3922,
+  "score": 5,
+  "title": "DENSO COBOTTA Version Upgrade Function Procedure"
+ },
+ {
+  "file": "60000698788-orin-2-programming-in-visual-c-cao-engine-",
+  "chars": 3517,
+  "score": 5,
+  "title": "DENSO robotics - Programming in Visual C++ (ORiN 2 CAO Engine)"
+ },
+ {
+  "file": "60000698635-orin-2-programming-in-python-2-7-3-cao-engine-",
+  "chars": 3337,
+  "score": 5,
+  "title": "DENSO robotics - Programming in Python 2.7 / 3 (ORiN 2 CAO Engine)"
+ },
+ {
+  "file": "60000702975-fixing-the-cobotta-driver-to-autoload-at-startup",
+  "chars": 3103,
+  "score": 5,
+  "title": "Fixing the COBOTTA Driver to Autoload at Startup"
+ },
+ {
+  "file": "60000698816-orin-2-programming-in-java-cao-engine-",
+  "chars": 3004,
+  "score": 5,
+  "title": "DENSO robotics - Programming in JAVA (ORiN 2 CAO Engine)"
+ },
+ {
+  "file": "60000717749-how-to-activate-your-wincaps-iii-license-version-3-6-xx-and-up-",
+  "chars": 2592,
+  "score": 5,
+  "title": "How to activate your DENSO Wincaps III license"
+ },
+ {
+  "file": "60000717729-how-to-auto-tune-an-rc8-extended-axis-mc8-controller",
+  "chars": 2049,
+  "score": 5,
+  "title": "How to Auto Tune a DENSO RC8 Extended Axis/MC8 Controller motor"
+ },
+ {
+  "file": "60001494939-wincaps3-project-comparison-tool",
+  "chars": 1877,
+  "score": 5,
+  "title": "Wincaps3 Project Comparison Tool"
+ },
+ {
+  "file": "60000717750-how-to-deactivate-your-wincaps-iii-license",
+  "chars": 1829,
+  "score": 5,
+  "title": "How to deactivate your DENSO Wincaps III license key"
+ },
+ {
+  "file": "60000698237-setting-rc7-next-battery-replacement-date",
+  "chars": 1517,
+  "score": 5,
+  "title": "Setting RC7 next battery replacement date"
+ },
+ {
+  "file": "60001087685-how-do-i-send-my-saved-wincaps-robot-project-",
+  "chars": 1504,
+  "score": 5,
+  "title": "How do I send my saved WinCAPS robot project?"
+ },
+ {
+  "file": "60000698286-setting-rc8-rc8a-next-battery-replacement-date",
+  "chars": 1389,
+  "score": 5,
+  "title": "Setting RC8/RC8A next battery replacement date"
+ },
+ {
+  "file": "60000698238-enabling-mini-i-o-all-general-extension-rc7",
+  "chars": 1122,
+  "score": 5,
+  "title": "Enabling Mini I/O All General Extension RC7"
+ },
+ {
+  "file": "60000711470-palletizing-command-pallet-calcpos-getting-error-81608001",
+  "chars": 1068,
+  "score": 5,
+  "title": "DENSO robot PacScript Palletizing command Pallet.CalcPos getting error 81608001"
+ },
+ {
+  "file": "60000697438-wincaps-can-not-support-with-this-wincaps-iii-error-",
+  "chars": 494,
+  "score": 5,
+  "title": "Wincaps &quot;Can not support with this Wincaps III&quot; Error."
+ },
+ {
+  "file": "60000702850-guide-on-using-python",
+  "chars": 10687,
+  "score": 4,
+  "title": "Guide on Using Python with Denso robot"
+ },
+ {
+  "file": "60000702725-installing-ubuntu",
+  "chars": 3877,
+  "score": 4,
+  "title": "Installing Ubuntu with Denso"
+ },
+ {
+  "file": "60000703017-how-to-boot-into-the-cobotta-with-a-compatible-kernel",
+  "chars": 3354,
+  "score": 4,
+  "title": "How to Boot into the COBOTTA with a Compatible Kernel"
+ },
+ {
+  "file": "60000698301-teaching-to-position-variables-rc8-rc8a-",
+  "chars": 3184,
+  "score": 4,
+  "title": "Teaching to Position Variables (RC8 / RC8A)"
+ },
+ {
+  "file": "60000702891-guide-on-using-the-moveit-software-rviz-",
+  "chars": 3092,
+  "score": 4,
+  "title": "Guide on Using the MOVEIT Software (RVIZ)"
+ },
+ {
+  "file": "60000702846-reference-link",
+  "chars": 2985,
+  "score": 4,
+  "title": "Reference Link"
+ },
+ {
+  "file": "60000702727-installing-ros-melodic",
+  "chars": 2934,
+  "score": 4,
+  "title": "Installing ROS Melodic into the Cobotta"
+ },
+ {
+  "file": "60000769602-how-to-check-rc9-i-o-power-setting",
+  "chars": 2821,
+  "score": 4,
+  "title": "How to change I/O power on RC9 denso robot controller"
+ },
+ {
+  "file": "60000702724-creating-a-bootable-usb",
+  "chars": 2591,
+  "score": 4,
+  "title": "Creating a Bootable USB"
+ },
+ {
+  "file": "60000697434-how-to-create-simulations-in-wincaps-iii",
+  "chars": 2406,
+  "score": 4,
+  "title": "How to create simulations in WINCAPS III"
+ },
+ {
+  "file": "60000703016-how-to-change-the-kernel",
+  "chars": 2375,
+  "score": 4,
+  "title": "How to Change the Kernel"
+ },
+ {
+  "file": "60000703105-fixing-an-enlarged-zoomed-in-ubuntu-screen",
+  "chars": 2203,
+  "score": 4,
+  "title": "Fixing an Enlarged/Zoomed in Ubuntu Screen"
+ },
+ {
+  "file": "60000697430-optimizing-payload-in-denso-wincaps-iii-software",
+  "chars": 1963,
+  "score": 4,
+  "title": "Optimizing Payload in DENSO WinCAPS III Software"
+ },
+ {
+  "file": "60000714740-optimizing-payload-in-denso-wincapsiii-software",
+  "chars": 1962,
+  "score": 4,
+  "title": "Optimizing Payload in DENSO WinCAPS III Software"
+ },
+ {
+  "file": "60000697368-i-need-a-copy-of-my-wincaps-ii-license-key",
+  "chars": 1826,
+  "score": 4,
+  "title": "I need a copy of my Wincaps II License Key"
+ },
+ {
+  "file": "60000702843-installing-the-ros-dependencies-source-code-and-build-folder",
+  "chars": 1750,
+  "score": 4,
+  "title": "Installing the ROS Dependencies, Source Code"
+ },
+ {
+  "file": "60000698292-restoring-a-controller-to-factory-default-settings-rc8-rc8a-cobotta-",
+  "chars": 1655,
+  "score": 4,
+  "title": "Restoring a controller to Factory Default Settings (RC8/RC8A/COBOTTA)"
+ },
+ {
+  "file": "60000702973-configuring-the-bios-setting",
+  "chars": 1493,
+  "score": 4,
+  "title": "Configuring the BIOS Setting"
+ },
+ {
+  "file": "60000698615-robot-arm-batteries-are-dead-what-s-next-",
+  "chars": 1447,
+  "score": 4,
+  "title": "Robot Arm Batteries are dead. What&#39;s next?"
+ },
+ {
+  "file": "60000697436-creating-a-macro-with-denso-wincaps-iii",
+  "chars": 1169,
+  "score": 4,
+  "title": "Creating a macro with DENSO WINCAPS III"
+ },
+ {
+  "file": "60001496033-denso-robot-compliance-document",
+  "chars": 1036,
+  "score": 4,
+  "title": "DENSO Robot Compliance Document"
+ },
+ {
+  "file": "60000717748-how-to-find-scara-robot-flange-drawings",
+  "chars": 1007,
+  "score": 4,
+  "title": "How to find DENSO scara robot flange CAD drawings"
+ },
+ {
+  "file": "60000697429-improving-wincaps-iii-simulation-mode",
+  "chars": 797,
+  "score": 4,
+  "title": "Improving WinCAPS III Simulation Mode"
+ },
+ {
+  "file": "60000697428-how-to-reset-programmer-password-on-wincaps-iii-",
+  "chars": 670,
+  "score": 4,
+  "title": "How to reset programmer password on WINCAPS III?"
+ },
+ {
+  "file": "60000698233-setting-external-auto-mode-rc7",
+  "chars": 522,
+  "score": 4,
+  "title": "Setting External Auto Mode RC7"
+ },
+ {
+  "file": "60000854654-mirror-control",
+  "chars": 3980,
+  "score": 3,
+  "title": "Mirror Control"
+ },
+ {
+  "file": "60000698622-orin2-robot-controller-setup-rc5-rc7-rc7m-",
+  "chars": 2900,
+  "score": 3,
+  "title": "DENSO robotics - Robot Controller ORiN2 Setup (RC5 / RC7 / RC7M)"
+ },
+ {
+  "file": "60000698817-orin-2-programming-in-java-bcap-packets-",
+  "chars": 2682,
+  "score": 3,
+  "title": "DENSO robotics - Programming in JAVA (ORiN2 bCAP Packets)"
+ },
+ {
+  "file": "60000714126-collision-detection-vs-virtual-fence-vs-areas-of-interference",
+  "chars": 2229,
+  "score": 3,
+  "title": "Collision Detection vs. Virtual Fence vs. Areas of Interference"
+ },
+ {
+  "file": "60000698293-how-to-start-supervisory-task-from-plc-io-rc8-rc8a-cobotta-",
+  "chars": 1993,
+  "score": 3,
+  "title": "Start Supervisory Task from PLC IO DENSO Robot Controller"
+ },
+ {
+  "file": "60001495559-how-to-reset-all-programs-in-my-rc9-controller-",
+  "chars": 1979,
+  "score": 3,
+  "title": "How to reset all my programs in RC9 controller."
+ },
+ {
+  "file": "60000696705-command-slave-2-0-overview",
+  "chars": 1597,
+  "score": 3,
+  "title": "How Command Slave 2.0 function work on DENSO robot controller."
+ },
+ {
+  "file": "60000700768-rockwell-aoi-2-0-downloading-library-and-generating-license-key",
+  "chars": 1261,
+  "score": 3,
+  "title": "Rockwell AOI 2.0 - Downloading library and generating license key for DENSO robot controller"
+ },
+ {
+  "file": "60000698283-power-supply-circuit-breaker-for-rc8a-recommendation",
+  "chars": 993,
+  "score": 3,
+  "title": "Power Supply Circuit Breaker for DENSO RC8A (Recommendation)"
+ },
+ {
+  "file": "60000698515-how-do-i-perform-a-calset-for-the-robot",
+  "chars": 968,
+  "score": 3,
+  "title": "How do I calibrate or home a DENSO Robotics robot?"
+ },
+ {
+  "file": "60000698511-power-supply-circuit-breaker-for-rc8-recommendation-",
+  "chars": 958,
+  "score": 3,
+  "title": "Power Supply Circuit Breaker for DENSO RC8 (Recommendation)"
+ },
+ {
+  "file": "60000707900-what-are-the-ip-ratings-for-denso-robots-",
+  "chars": 745,
+  "score": 3,
+  "title": "IP ratings for DENSO robots"
+ },
+ {
+  "file": "60000698733-orin-2-provider-programming-in-pacscript",
+  "chars": 7945,
+  "score": 2,
+  "title": "DENSO robotics - ORiN 2 Provider Programming in PACScript"
+ },
+ {
+  "file": "60000700865-panel-screens-troubleshooting",
+  "chars": 2156,
+  "score": 2,
+  "title": "Panel Screen Troubleshooting"
+ },
+ {
+  "file": "60000714734-preparing-for-your-denso-robot",
+  "chars": 2087,
+  "score": 2,
+  "title": "Preparing for your DENSO robot"
+ },
+ {
+  "file": "60000697377-does-a-denso-robot-come-completely-ready-to-use-out-of-the-box-",
+  "chars": 2072,
+  "score": 2,
+  "title": "Does a DENSO Robot come completely ready to use out of the box?"
+ },
+ {
+  "file": "60000697435-how-to-convert-multi-bit-io-to-integer-rc8-rc8a-cobotta-",
+  "chars": 1983,
+  "score": 2,
+  "title": "How to convert multi bit IO to Integer (RC8/RC8A/COBOTTA)"
+ },
+ {
+  "file": "60000714130-rc8a-safety-motion",
+  "chars": 1915,
+  "score": 2,
+  "title": "RC8A Safety Motion"
+ },
+ {
+  "file": "60000714134-safety-wiring-in-rc9-with-the-vm-b-or-vl-robot",
+  "chars": 1822,
+  "score": 2,
+  "title": "Safety wiring in RC9 with the VM-B or VL robot"
+ },
+ {
+  "file": "60001495886-force-torque-sensor-options-for-denso-robot",
+  "chars": 1769,
+  "score": 2,
+  "title": "Force/Torque Sensor options for DENSO Robots"
+ },
+ {
+  "file": "60000841379-rc9-unboxing-disabling-safe-motion-ss2-rls-inputs-for-motion",
+  "chars": 1400,
+  "score": 2,
+  "title": "RC9 Unboxing - Disabling Safe Motion SS2 &amp; RLS Inputs for Motion"
+ },
+ {
+  "file": "60000698239-check-i-o-fuses-on-rc7-controller",
+  "chars": 1354,
+  "score": 2,
+  "title": "Check I/O fuses on RC7 controller"
+ },
+ {
+  "file": "60000697367-where-can-i-download-cad-files-for-robot-",
+  "chars": 1303,
+  "score": 2,
+  "title": "I a need CAD drawing"
+ },
+ {
+  "file": "60000714737-evp2-for-cobotta-setup",
+  "chars": 1293,
+  "score": 2,
+  "title": "EVP2 for Cobotta - Setup"
+ },
+ {
+  "file": "60000714733-check-i-o-fuses-on-rc7m-controller",
+  "chars": 1247,
+  "score": 2,
+  "title": "Check I/O fuses on RC7M controller"
+ },
+ {
+  "file": "60000698601-xr-series-preventive-maintenance-and-inspection",
+  "chars": 1194,
+  "score": 2,
+  "title": "XR Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60001646878-denso-robotics-rc7m-end-of-support-maintenance",
+  "chars": 1117,
+  "score": 2,
+  "title": "Denso RC7M End of Support"
+ },
+ {
+  "file": "60000698607-hm-series-preventive-maintenance-and-inspection",
+  "chars": 1100,
+  "score": 2,
+  "title": "HM Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60000698600-hs-series-preventive-maintenance-and-inspection",
+  "chars": 1020,
+  "score": 2,
+  "title": "HS Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60001159745-cobotta-pro-what-s-inside-the-box-",
+  "chars": 934,
+  "score": 2,
+  "title": "Cobotta PRO, What&#39;s inside the box?"
+ },
+ {
+  "file": "60000698608-vs-series-preventive-maintenance-and-inspection",
+  "chars": 916,
+  "score": 2,
+  "title": "VS Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60000698596-vs-6556-6577-series-preventive-maintenance-and-inspection",
+  "chars": 915,
+  "score": 2,
+  "title": "VS-6556/6577 Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60000698610-vp-series-preventive-maintenance-and-inspection",
+  "chars": 915,
+  "score": 2,
+  "title": "VP Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60000698614-vm-series-preventive-maintenance-and-inspection",
+  "chars": 915,
+  "score": 2,
+  "title": "VM Series Preventive Maintenance and Inspection"
+ },
+ {
+  "file": "60000697375-when-do-arm-and-controller-rang-values-need-to-match-",
+  "chars": 867,
+  "score": 2,
+  "title": "When do Arm and Controller RANG Values need to Match?"
+ },
+ {
+  "file": "60001087675-possible-to-use-ethercat-and-parallel-i-o-boards-at-the-same-time-on-the-rc8a-controller-",
+  "chars": 718,
+  "score": 2,
+  "title": "Possible to use EtherCAT and Parallel I/O boards at the same"
+ },
+ {
+  "file": "60000714138-what-is-wincaps-",
+  "chars": 665,
+  "score": 2,
+  "title": "What is Wincaps+?"
+ },
+ {
+  "file": "60000697423-if-i-generated-a-level-5-error-on-the-controller-do-i-need-to-reboot-",
+  "chars": 661,
+  "score": 2,
+  "title": "If I generated a level 5 error on the controller do I need to reboot?"
+ },
+ {
+  "file": "60001496224-how-can-i-find-if-my-rc8-rc8a-controller-is-npn-or-pnp-",
+  "chars": 639,
+  "score": 2,
+  "title": "How can I find if my RC8/RC8A controller is NPN or PNP?"
+ },
+ {
+  "file": "60000697373-obtaining-a-copy-of-your-existing-license-key-orin2-sdk",
+  "chars": 539,
+  "score": 2,
+  "title": "Need a to recover my DENSO ORiN license"
+ },
+ {
+  "file": "60000697371-rc7-rc8-rc8a-ul-sccr-ratings",
+  "chars": 385,
+  "score": 2,
+  "title": "DENSO RC7/RC8/RC8A/UL SCCR Ratings"
+ },
+ {
+  "file": "60000708124-what-are-the-dimensions-for-an-hsa1-ul-m-e-connector-",
+  "chars": 275,
+  "score": 2,
+  "title": "What are the dimensions for an HSA1 UL M&amp;E Connector?"
+ },
+ {
+  "file": "60000714742-palletizing-builder-in-simulation",
+  "chars": 4513,
+  "score": 1,
+  "title": "Palletizing Builder in Simulation"
+ },
+ {
+  "file": "60000700853-rc8-rc8a-rc9-palletizing-overview",
+  "chars": 3328,
+  "score": 1,
+  "title": "RC8/RC8A/RC9 Palletizing - Overview"
+ },
+ {
+  "file": "60000698618-orin-2-robot-controller-setup-rc8-rc8a-cobotta-",
+  "chars": 2708,
+  "score": 1,
+  "title": "DENSO robotics - Robot Controller ORiN 2 Setup (RC8 / RC8A / COBOTTA)"
+ },
+ {
+  "file": "60000714744-teaching-to-position-variables-rc8-rc8a-",
+  "chars": 2637,
+  "score": 1,
+  "title": "Teaching to position variables (RC8/RC8A)"
+ },
+ {
+  "file": "60000855431-denso-robots-basic-safety-circuits",
+  "chars": 2564,
+  "score": 1,
+  "title": "DENSO robots basic Safety Circuits"
+ },
+ {
+  "file": "60000714136-virtual-teaching-pendant",
+  "chars": 2471,
+  "score": 1,
+  "title": "Virtual Teaching Pendant"
+ },
+ {
+  "file": "60000698620-orin-2-operation-check-using-caotester-cao-engine-",
+  "chars": 2325,
+  "score": 1,
+  "title": "DENSO robotics - Operation check using ORiN 2 CAOTester (CAO Engine)"
+ },
+ {
+  "file": "60000854660-disabling-safety-motion-features",
+  "chars": 2216,
+  "score": 1,
+  "title": "Disabling Safety Motion features"
+ },
+ {
+  "file": "60000698294-creating-a-work-offset-for-inclined-surface-rc8-rc8a-cobotta-",
+  "chars": 2166,
+  "score": 1,
+  "title": "Creating a Work Offset for Inclined Surface (RC8/RC8A/COBOTTA)"
+ },
+ {
+  "file": "60000704969-where-can-i-find-manuals-for-the-robot-",
+  "chars": 2154,
+  "score": 1,
+  "title": "Where can I find Manuals for the DENSO robot arm?"
+ },
+ {
+  "file": "60000697441-cobotta-package-overview",
+  "chars": 2012,
+  "score": 1,
+  "title": "COBOTTA Package Overview"
+ },
+ {
+  "file": "60001114015-rotate-robot-around-a-plane",
+  "chars": 1794,
+  "score": 1,
+  "title": "Rotate Robot around a Plane"
+ },
+ {
+  "file": "60000698290-virtual-fence-function-for-rc8-rc8a",
+  "chars": 1787,
+  "score": 1,
+  "title": "Virtual Fence Function for RC8/RC8A"
+ },
+ {
+  "file": "60000698289-point-teaching",
+  "chars": 1786,
+  "score": 1,
+  "title": "Point Teaching"
+ },
+ {
+  "file": "60001495463-how-to-read-and-use-the-io-from-hand-and-mini-io-cables",
+  "chars": 1698,
+  "score": 1,
+  "title": "IO Signals"
+ },
+ {
+  "file": "60000697379-where-to-download-labview-library-",
+  "chars": 1685,
+  "score": 1,
+  "title": "Where to download LabVIEW Library for DENSO robot controller?"
+ },
+ {
+  "file": "60000708063-how-do-i-clear-safe-reference-position-check-",
+  "chars": 1533,
+  "score": 1,
+  "title": "How do I clear Safe Reference Position Check?"
+ },
+ {
+  "file": "60000854728-what-is-the-difference-between-ip-rating-and-cleanroom-rating-",
+  "chars": 1475,
+  "score": 1,
+  "title": "What is the difference between IP Rating and Cleanroom Rating?"
+ },
+ {
+  "file": "60000714133-rc9-safe-motion-setting-vm-b-vl",
+  "chars": 1422,
+  "score": 1,
+  "title": "RC9 Safe Motion setting - VM-B, VL"
+ },
+ {
+  "file": "60000698510-mini-i-o-list-of-i-o-commands",
+  "chars": 1419,
+  "score": 1,
+  "title": "DENSO robot controller Mini I/O - List of I/O Commands"
+ },
+ {
+  "file": "60000714135-understanding-speed-control-within-pacscript",
+  "chars": 1344,
+  "score": 1,
+  "title": "Understanding speed control within PACScript"
+ },
+ {
+  "file": "60000707987-how-do-i-get-a-declaration-of-incorporation-or-rohs-certificate-of-compliance-",
+  "chars": 1179,
+  "score": 1,
+  "title": "How do I get a Declaration of Incorporation or RoHS Certificate of Compliance?"
+ },
+ {
+  "file": "60000714743-palletizing-builder-with-an-actual-robot",
+  "chars": 1176,
+  "score": 1,
+  "title": "Palletizing Builder with an actual robot"
+ },
+ {
+  "file": "60000698278-i-need-eds-file-for-devicenet",
+  "chars": 1158,
+  "score": 1,
+  "title": "I need an EDS file for DeviceNet for DENSO robot controller"
+ },
+ {
+  "file": "60001087679-is-there-a-command-to-control-the-internal-pneumatic-valves-inside-the-robot-arm-",
+  "chars": 1156,
+  "score": 1,
+  "title": "Is there a command to control the internal pneumatic valves inside the robot arm?"
+ },
+ {
+  "file": "60000697433-how-to-offset-the-angle-from-flange-to-end-of-tooling",
+  "chars": 1148,
+  "score": 1,
+  "title": "How to offset the angle from flange to end of tooling"
+ },
+ {
+  "file": "60000698280-i-need-gsd-file-for-profibus",
+  "chars": 1086,
+  "score": 1,
+  "title": "I need an GSD file for PROFIBUS for DENSO robot controller"
+ },
+ {
+  "file": "60000697365-denso-robot-accuracy-vs-robot-repeatability-precision",
+  "chars": 1085,
+  "score": 1,
+  "title": "Denso Robot Accuracy vs. Robot Repeatability"
+ },
+ {
+  "file": "60000854661-rc9-unboxing-internal-power-source-connector-installation",
+  "chars": 1081,
+  "score": 1,
+  "title": "RC9 Unboxing - Internal Power Source Connector Installation"
+ },
+ {
+  "file": "60000697425-requesting-environmental-safety-and-hazard-certifications",
+  "chars": 1057,
+  "score": 1,
+  "title": "Requesting Environmental, Safety and Hazard Certifications"
+ },
+ {
+  "file": "60000699026-asyril-communication-with-denso-robot",
+  "chars": 1038,
+  "score": 1,
+  "title": "Asyril communication with DENSO Robot"
+ },
+ {
+  "file": "60000700860-panel-screens-overview",
+  "chars": 1011,
+  "score": 1,
+  "title": "Panel Screens Overview"
+ },
+ {
+  "file": "60000698300-exclusive-control-function-for-rc8-rc8a",
+  "chars": 995,
+  "score": 1,
+  "title": "DENSO robotics Exclusive Control Function"
+ },
+ {
+  "file": "60001496209-can-the-teach-pendant-buzzer-be-turned-off-",
+  "chars": 969,
+  "score": 1,
+  "title": "Can the Pendant Buzzer be turned off?"
+ },
+ {
+  "file": "60000697431-importing-3d-data-into-wincaps-iii",
+  "chars": 967,
+  "score": 1,
+  "title": "Importing 3D Data into WinCAPS III"
+ },
+ {
+  "file": "60000700864-panel-screens-samples-and-examples",
+  "chars": 919,
+  "score": 1,
+  "title": "Panel Screens Samples and Examples"
+ },
+ {
+  "file": "60000824191-how-do-i-change-the-i-o-comment-language-to-english-",
+  "chars": 853,
+  "score": 1,
+  "title": "How do I change the I/O Comment Language to English?"
+ },
+ {
+  "file": "60000702849-what-s-next-",
+  "chars": 811,
+  "score": 1,
+  "title": "What&#39;s Next:"
+ },
+ {
+  "file": "60000714125-cobotta-vacuum-specifications",
+  "chars": 803,
+  "score": 1,
+  "title": "Cobotta Vacuum Specifications"
+ },
+ {
+  "file": "60000714732-overview-on-asyril-communication-with-denso-robot",
+  "chars": 789,
+  "score": 1,
+  "title": "Overview on Asyril communication with DENSO Robot"
+ },
+ {
+  "file": "60000697380-where-can-i-find-part-s-list-information-",
+  "chars": 763,
+  "score": 1,
+  "title": "Denso part&#39;s list information"
+ },
+ {
+  "file": "60000697444-how-to-install-the-cobotta-base-plate",
+  "chars": 710,
+  "score": 1,
+  "title": "How to install the Cobotta Base Plate"
+ },
+ {
+  "file": "60001485348-can-wincaps-ii-be-used-on-the-rc7-controller-",
+  "chars": 704,
+  "score": 1,
+  "title": "Can Wincaps II be used on the RC7 controller?"
+ },
+ {
+  "file": "60000697378-obtaining-a-ul-ce-certificate-for-robot-controller-rc8-rc8a-",
+  "chars": 703,
+  "score": 1,
+  "title": "Obtaining a UL/CE Certificate for Robot..."
+ },
+ {
+  "file": "60000824181-how-can-i-see-my-controller-software-version-information-",
+  "chars": 693,
+  "score": 1,
+  "title": "How can I see my Controller Software Version Information?"
+ },
+ {
+  "file": "60000714127-creating-a-project-in-3d-visual-programmer",
+  "chars": 663,
+  "score": 1,
+  "title": "Creating a Project in 3D Visual Programmer"
+ },
+ {
+  "file": "60000714128-finding-your-robots-maximum-transitional-speed-rc8a-",
+  "chars": 660,
+  "score": 1,
+  "title": "Finding your robot&#39;s maximum transitional speed (RC8A)"
+ },
+ {
+  "file": "60000697363-creating-a-user-account-on-denso-wave-",
+  "chars": 622,
+  "score": 1,
+  "title": "Creating a user account on DENSO Wave."
+ },
+ {
+  "file": "60001495346-q-a-rc8-can-i-run-the-ethernet-cable-from-my-lan-port-through-the-eip-board-port-",
+  "chars": 566,
+  "score": 1,
+  "title": "EIP and LAN port communications"
+ },
+ {
+  "file": "60000704968-how-do-i-get-access-to-online-user-manuals-",
+  "chars": 549,
+  "score": 1,
+  "title": "How do I get access to DENSO robotics online user manuals?"
+ },
+ {
+  "file": "60000739871-rc7-usb-ports",
+  "chars": 519,
+  "score": 1,
+  "title": "DENSO robotics RC7 controller USB Ports"
+ },
+ {
+  "file": "60000697370-changes-from-rc7m-to-the-rc8-controller",
+  "chars": 478,
+  "score": 1,
+  "title": "Changes from RC7M to the RC8 Controller"
+ },
+ {
+  "file": "60000698297-loading-programs-to-different-controllers-via-usb-rc8-rc8a-cobotta-",
+  "chars": 475,
+  "score": 1,
+  "title": "Loading Programs to different controllers via USB"
+ },
+ {
+  "file": "60001495345-q-a-can-i-add-profinet-to-an-rc7-robot-controller-",
+  "chars": 475,
+  "score": 1,
+  "title": "Is it possible to add Profinet communications to a DENSO RC7 robot controller?"
+ },
+ {
+  "file": "60000697374-finding-robot-arm-moment-of-inertia-specifications",
+  "chars": 442,
+  "score": 1,
+  "title": "Finding DENSO Robot Arm Moment of Inertia Specifications"
+ },
+ {
+  "file": "60000697422-can-i-use-a-ntp-server-to-synchronize-the-clock-of-my-controller-",
+  "chars": 440,
+  "score": 1,
+  "title": "Can I usa a NTP server for DENSO robot controller?"
+ },
+ {
+  "file": "60000697364-where-can-i-download-a-copy-of-wincaps-iii-",
+  "chars": 435,
+  "score": 1,
+  "title": "Where can I download a copy of Wincaps III?"
+ },
+ {
+  "file": "60000697372-can-you-unplug-or-plug-a-teach-pendant-with-the-power-on",
+  "chars": 413,
+  "score": 1,
+  "title": "Can you unplug or plug a teach pendant with the power on?"
+ },
+ {
+  "file": "60000697419-do-hs-series-arms-have-pneumatic-valves-",
+  "chars": 406,
+  "score": 1,
+  "title": "Do HS series arms have pneumatic valves?"
+ },
+ {
+  "file": "60000714132-rc9-i-o-cable-length",
+  "chars": 372,
+  "score": 1,
+  "title": "RC9 I/O cable length"
+ },
+ {
+  "file": "60000937787-rc8-rc8a-cobotta-changing-supervisory-task-tsr-settings-on-wincaps-iii",
+  "chars": 365,
+  "score": 1,
+  "title": "DENSO robotics RC8/RC8A/COBOTTA - Changing Supervisory Task (TSR) settings on Wincaps III"
+ },
+ {
+  "file": "60000697369-can-you-move-a-robot-by-hand",
+  "chars": 331,
+  "score": 1,
+  "title": "Can you move a robot by hand?"
+ },
+ {
+  "file": "60000698509-how-to-increase-number-of-variables-i-f-d-v-p-f-j-t-s-",
+  "chars": 303,
+  "score": 1,
+  "title": "How to increase number of variables (I, F, D, V, P, F, J, T, S)"
+ },
+ {
+  "file": "60000697427-speed-difference-between-command-slave-aois-or-ethernet-io",
+  "chars": 272,
+  "score": 1,
+  "title": "DENSO robot controller Speed difference between Command-Slave AOIs or Ethernet IO"
+ },
+ {
+  "file": "60000714131-rc9-safe-motion-specifications",
+  "chars": 263,
+  "score": 1,
+  "title": "RC9 Safe Motion Specifications"
+ },
+ {
+  "file": "60000698611-model-name-decoder-for-6-axis-arms",
+  "chars": 257,
+  "score": 1,
+  "title": "Model name decoder for 6 axis arms"
+ },
+ {
+  "file": "60000698616-model-name-decoder-for-4-axis-arms",
+  "chars": 257,
+  "score": 1,
+  "title": "Model name decoder for 4 axis arms"
+ },
+ {
+  "file": "60000697376-do-all-io-s-stop-when-e-stop-signal-is-activated-rc8-cobotta-",
+  "chars": 254,
+  "score": 1,
+  "title": "Do all IO stops when E-stop signal is activated on DENSO robot controller?"
+ },
+ {
+  "file": "60000697426-ethernet-ip-card-need-reference-location-to-the-commands-that-can-be-sent",
+  "chars": 210,
+  "score": 1,
+  "title": "DENSO controller RC8 commands that can be sent via Ethernet/IP"
+ },
+ {
+  "file": "60000697418-will-rc7-teach-pendant-work-on-the-rc8-controller-",
+  "chars": 193,
+  "score": 1,
+  "title": "Will RC7 teach pendant work on the RC8 controller"
+ },
+ {
+  "file": "60000707897-what-is-the-difference-between-internal-speed-external-speed-actual-speed-and-mps-speed-",
+  "chars": 2368,
+  "score": 0,
+  "title": "What is the difference between Internal Speed, External Speed, Actual Speed, and MPS Speed?"
+ },
+ {
+  "file": "60000698277-i-need-an-eds-file-for-ethernet-ip",
+  "chars": 1081,
+  "score": 0,
+  "title": "I need an EDS file for Ethernet/IP for DENSO robot controller"
+ }
+]

@@ -1,0 +1,8 @@
+Can I usa a NTP server for DENSO robot controller? : Knowledge Base
+Modified on Mon, Dec 30, 2024 at 11:02 AM 
+Summary
+Is it possible to sync the RC8/RC8A/RC9 controller clock using an NTP server?
+Answer
+There is no feature to sync the clock of the RC8 or RC9 controller via an NTP, but you are able to read the current time using the following commands:
+- Now Command: https://www.fa-manuals.denso-wave.com/en/usermanuals/000390/ 
+- Time Command: https://www.fa-manuals.denso-wave.com/en/usermanuals/000387/

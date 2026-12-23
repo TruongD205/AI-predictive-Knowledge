@@ -1,0 +1,40 @@
+VP Series Encoder Battery Replacement : Knowledge Base
+Modified on Thu, Jul 29, 2021 at 6:19 PM 
+Overview 
+The encoder built in the servomotor stores position data. To prevent the position data from being lost, the encoder backup batteries supply power to the encoder memory.
+Periodically replace the encoder backup batteries that are loaded in the robot unit.
+This procedure applies to the following robot types: VP-6242, VP-5243 
+Tools and Parts needed
+- Philips-Head screwdriver
+- Encoder backup battery for VP series robots. - 410611-0070 – Encoder backup battery (3set)
+NOTE: 
+If you are not sure which part number you need or the Robot Arm you own please stop and contact your DENSO Robotics sales representative. 
+Video Tutorial 
+Step by Step Guide 
+Step 1 
+Prepare a new set of 3 backup batteries for replacement. 
+Step 2 
+Turn the controller power ON. 
+NOTE: When replacing the encoder backup battery, do not turn the controller power OFF. If you do so, the encoder positional data may be lost.
+Step 3 
+Turn the motor power OFF when replacing the battery. 
+NOTE: 
+Push the EMERGENCY STOP button on the teach pendant or mini pendant, and the button is locked in the stop status. 
+TIP: 
+When rotating the EMERGENCY STOP button clockwise, the button will be released. 
+Step 4 
+Remove the cover from the robot unit. 
+Step 5 
+Replace an old battery with new one, one by one. 
+NOTE:
+Do not disconnect all old batteries at the same time before connecting a new one. If you do so, the encoder positional data may be lost. 
+NOTE: Be sure to replace all of three batteries with new ones at one time. Otherwise, the battery service life will become short.
+Step 6 
+Reinstall the cover to the robot unit.
+Tightening torque :
+Cross pan-head screw: 0.59 Nm
+Next Steps: 
+- Setting RC7 next battery replacement date 
+- Setting RC8/RC8A next battery replacement date 
+Owner's Manual Reference 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/000961/

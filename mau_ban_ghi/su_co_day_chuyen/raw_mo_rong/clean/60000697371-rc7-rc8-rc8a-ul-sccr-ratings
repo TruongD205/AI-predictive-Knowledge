@@ -1,0 +1,12 @@
+DENSO RC7/RC8/RC8A/UL SCCR Ratings : Knowledge Base
+Modified on Tue, Apr 27, 2021 at 7:27 PM 
+Response
+The Short Circuit Current Rating (SCCR) is as follows for the controllers listed below. This information should also be listed on the controller information sticker found on each controller.
+Controller Model SCCR Rating 
+RC7M* 1 kA 
+RC7M (UL)* 10kA 
+RC8 5kA 
+RC8 (UL) 10kA 
+RC8A 5kA 
+RC8A (UL) 10kA 
+*RC7M controllers made after 2015

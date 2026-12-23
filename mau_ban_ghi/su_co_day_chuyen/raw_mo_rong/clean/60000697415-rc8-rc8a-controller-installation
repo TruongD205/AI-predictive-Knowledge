@@ -1,0 +1,19 @@
+DENSO robotics RC8/RC8A controller installation : Knowledge Base
+Modified on Mon, Dec 30, 2024 at 1:14 PM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+The following contents describe installations that are commonly required for all RC8 type controllers. 
+You will need to have an account to access these links. 
+Installation Requirements for the Controller 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001330/ 
+Mounting the Robot Controller 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001331/ 
+Connecting Power Cable 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001336/ 
+Connecting Robot 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001339/ 
+Connecting Teach Pendant 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001340/ 
+Connecting LAN Cable (Optional) 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001341/ 
+Connecting Mini I/O and Wire required signals to the robot 
+https://www.fa-manuals.denso-wave.com/en/usermanuals/001352/

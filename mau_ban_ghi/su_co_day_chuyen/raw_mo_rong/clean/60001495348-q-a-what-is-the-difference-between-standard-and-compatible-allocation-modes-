@@ -1,0 +1,10 @@
+Q&A - What is the difference between Standard and Compatible Allocation modes? : Knowledge Base
+Modified on Tue, Mar 18, 2025 at 11:51 AM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+What is the difference between Standard and Compatible Allocation modes? 
+Answer 
+Status bit (IO) mapping and usage. Standard Allocation is recommended for new projects and Compatible is available for upgrading older RC3 version controllers to the newer RC8 (The port assignment is similar to RC3). If you are having issues with status IO bits lining up correctly on your PLC, then check this mode and make sure you are using the correct port assignment for the mode you have selected. For exact mapping/port assignment refer to the manual pages below. 
+Input Data (Standard Allocation) 
+Output Data (Standard Allocation) 
+Input Data (RC3 Compatible Allocation) 
+Output Data (RC3 Compatible Allocation)

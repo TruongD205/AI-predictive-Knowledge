@@ -1,0 +1,4 @@
+DENSO robot controller Speed difference between Command-Slave AOIs or Ethernet IO : Knowledge Base
+Modified on Wed, Apr 28, 2021 at 2:19 PM 
+Response
+Physical robot speed is the same. However, due to constant I/O data transfer for every function block used the overall cycle time of a program would be slightly less than running a program internally from the controller.

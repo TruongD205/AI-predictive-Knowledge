@@ -1,0 +1,10 @@
+DENSO robotics RC7 controller USB Ports : Knowledge Base
+Modified on Tue, Nov 12, 2024 at 12:31 PM 
+Please read our Legal Disclaimer before executing any steps on this article.
+Overview 
+There are 2 USB ports on the RC7M controller. These ports were intended for reading and writing project data into a USB flash. 
+NOTE: There are only 2 models that the operation has been verified. 
+Manufacturer Model 
+I-O Data EDP-###M, EDC-###M 
+Logitec LMC-###UDA 
+This function has been depreciated and the USB ports on the RC7 controller are no longer feasable to find those USB ports.

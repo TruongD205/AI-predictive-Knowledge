@@ -1,0 +1,32 @@
+Motor Brake Fuse Blown : Knowledge Base
+Modified on Wed, Oct 16, 2024 at 5:25 PM 
+Please read our Legal Disclaimer before executing any steps on this article. 
+Overview 
+Applicable Errors: 
+6140 Motor Brake Fuse Blown 
+Error Description: 
+- The Motor Brake Fuse has blown. 
+- The contactor has failed (only for RC7M). 
+- The brake release relay is broken. 
+- The motion board is damaged. 
+Possible Remedy: 
+Check the F1 fuse on the motion board responsible for the brake release of the motors. If the F1 fuse is blown, replace the fuse and confirm the robot wiring and / or motors which may have caused the fuse to blow. 
+Tools and Parts Needed 
+#2 Phillips Screwdriver 
+Multimeter 
+Step by Step Guide 
+Step 1 
+Power down the controller and remove the power cable. Remove the top cover by removing the 8 screws securing the top cover. 
+Step 2 
+Locate the F1 Fuse on the engine board and test with an Ohm meter. 
+Step 3 
+If the F1 fuse is found to be blown, investigate the robot wiring / motor encoder cable / robot motors for damage. 
+Step 4 
+Replace the F1 fuse with 3.2 amp 410054-0270. Replace the top cover & connect power. 
+Step 5 
+If the error persists, investigate having the controller and robot repaired. 
+Next Steps: 
+- For repair options in the Americas please contact support@densorobotics.com 
+- For repair options outside of the Americas, please contact your local Denso Service Center. 
+Owner's Manual Reference 
+- Download RC7 Manual Pack for more information about the controller and robot - CADs and Manuals - DENSO Robotics

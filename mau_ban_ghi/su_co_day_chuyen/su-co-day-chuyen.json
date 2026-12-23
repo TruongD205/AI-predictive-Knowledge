@@ -1,0 +1,3026 @@
+{
+  "meta": {
+    "ten_de_tai": "Xây dựng hệ thống truy xuất tri thức ứng dụng AI hỗ trợ xử lý sự cố trên dây chuyền sản xuất linh kiện ô tô",
+    "buoc": 1,
+    "muc_dich": "Bộ bản ghi sự cố thiết bị TRÊN DÂY CHUYỀN (tay máy DENSO + bộ điều khiển trong cell lắp ráp linh kiện ô tô), trích từ Knowledge Base công khai của DENSO Robotics. Đây là dữ liệu đúng phạm vi đề tài, khác với kho bugi/máy nén (chỉ dùng làm test-bench cho pipeline).",
+    "pham_vi": "Sự cố làm dừng/giảm năng suất cell robot: mất dữ liệu encoder, lỗi mức 5, cầu chì I/O, pin lưu trữ, hiệu chuẩn CALSET, an toàn chuyển động, fieldbus, tham số chương trình.",
+    "ngay_soan": "2026-10-23",
+    "nguon_soan": "26 bài viết công khai tại support.densorobotics.com/en/support/solutions/articles, tải và làm sạch ngày 2026-10-23. Danh mục file gốc: raw/dsup/clean/.",
+    "quy_uoc_dich": "Bản dịch tiếng Việt do Qoder (AI) thực hiện ngày 2026-10-23, THUẬT NGỮ CHƯA ĐƯỢC CHUYÊN GIA DUYỆT. Toàn bộ bản ghi đặt trang_thai_duyet = chua_duyet nên theo schema KHÔNG được dùng làm đáp án trong demo cho tới khi người duyệt.",
+    "quy_uoc_thoi_gian": "thoi_gian_phoi_bien_phut để null ở mọi bản ghi vì chưa đo bằng đồng hồ. thoi_gian_giay trong cac_buoc_xu_ly chỉ ghi khi tài liệu DENSO nêu con số chờ cụ thể.",
+    "ghi_chu_nhom": "HUONG-DAN-DIEN.md (chứa danh sách nhom_thiet_bi cố định) không có trong file Mẫu bản ghi.rar, nên nhãn nhom_thiet_bi ở đây là đề xuất mới, cần nhóm chốt trước khi dùng để lọc.",
+    "so_luong": 26
+  },
+  "ban_ghi": [
+    {
+      "ma_loi": "ENC-01",
+      "ten_loi": {
+        "vi": "RC7/RC5 mất dữ liệu encoder: báo lỗi 641X theo từng trục, robot không chạy được ở auto lẫn manual",
+        "en": "RC7/RC5 encoder system down failure (641X)"
+      },
+      "nhom_thiet_bi": "Tay máy DENSO – encoder / trục",
+      "dau_hieu": [
+        {
+          "vi": "Robot không chạy được ở cả chế độ manual và auto",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Pendant hoặc error log hiện một trong các mã 6411, 6412, 6413, 6414, 6415, 6416, 6417, 6418 — số cuối chỉ trục J1 đến J8; thường hiện đồng loạt cho nhiều trục cùng lúc",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Kèm theo lỗi 27A6 mỗi khithử bật nguồn motor",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Đèn ERROR trên bộ điều khiển RC7 sáng, và/hoặc tín hiệu error output của robot được bật",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Lỗi vẫn còn sau khi đã khởi động lại bộ điều khiển",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin dự phòng encoder hết, không còn cấp 3,6 V liên tục để giữ vị trí tham chiếu trong encoder",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB viết rõ: lỗi thường do pin chết trong tay máy; pin không đổi theo lịch 2 năm thì sinh 641X",
+          "en": "Dead encoder backup batteries"
+        },
+        {
+          "mo_ta_vi": "Encoder của một motor bị rút khỏi bộ dây điện bên trong tay máy, hoặc board biến đổi nguồn bị disconnect",
+          "do_phoi_bien": "trung",
+          "en": "Encoder or power conversion board disconnected from harness"
+        },
+        {
+          "mo_ta_vi": "Vừa lắp motor mới vào tay máy — motor mới chưa từng được cấp áp liên tục nên encoder không có vị trí tham chiếu",
+          "do_phoi_bien": "thap",
+          "en": "New motor installed"
+        },
+        {
+          "mo_ta_vi": "Board biến đổi nguồn hỏng (thường gây lỗi trên tất cả các trục, khác với encoder hỏng chỉ gây lỗi một trục)",
+          "do_phoi_bien": "thap"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Bấm [F2 : ARM] trên pendant"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Bấm [Shift]"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Bấm [F6: Maintenance]"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Bấm [Enc Inf.] để mở màn hình thông tin encoder"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Đọc cột System Status, ghi lại những trục bị Encoder System Down Failure, rồi bấm [Cancel] thoát"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Reset encoder cho đúng những trục vừa ghi nhận (làm theo bài hướng dẫn reset encoder)"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Tắt rồi bật lại nguồn bộ điều khiển, nhớ để nguồn OFF đủ 6 giây trước khi bật lại",
+          "thoi_gian_giay": 6
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Kiểm chứng: thử cho robot chạy qua TP hoặc ở auto; nếu không còn báo 27A6 là đã xử lý xong"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Nếu vẫn lỗi, nghi phải thay motor hoặc board biến đổi nguồn; sau khi thay linh kiện thì quay lại từ bước 1"
+        },
+        {
+          "thu_tu": 10,
+          "hanh_dong_vi": "Làm lại hiệu chuẩn CALSET, chạy thử và hiệu chỉnh lại các vị trí trong chương trình, rồi xuất bản sao lưu dự án WinCAPS III để lưu dữ liệu CAL mới"
+        }
+      ],
+      "luu_y_tho": [
+        "641X là lỗi mức 5 nên robot bị khóa hoạt động cho tới khi xử lý tận gốc, khởi động lại đơn thuần không hết",
+        "Lỗi hiện trên tất cả các trục cùng lúc thì nhiều khả năng do pin hoặc board biến đổi nguồn; chỉ một trục thì nghiêng về encoder của trục đó",
+        "Sau khi reset encoder và hiệu chuẩn lại, thường phải dạy lại/hiệu chỉnh vị trí — tùy ứng dụng mà tốn nhiều thời gian, phải báo trước cho quản đốc",
+        "Nếu cell chạy không cắm pendant, muốn tạm cắm pendant vào đọc mã lỗi thì phải tắt nguồn trước khi rút dummy plug"
+      ],
+      "an_toan": [
+        "Đọc kỹ Legal Disclaimer của DENSO trước khi làm theo các bước",
+        "Không cắm/rút teach pendant khi bộ điều khiển đang có điện"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "CTL-01",
+        "ENC-02",
+        "CAL-01",
+        "BAT-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Denso Robot RC7 Encoder System Down Failure — DENSO Robotics Knowledge Base, Modified on Sun, Jan 25 at 11:31 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60001107843-troubleshooting-denso-robot-rc7-series-encoder-system-down-failure-errors-641x",
+        "so_doc_gia": "60001107843",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "encoder system down failure",
+          "en": "mất hệ thống encoder",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "reference position",
+          "en": "vị trí tham chiếu",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "power conversion board",
+          "en": "board biến đổi nguồn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "calibration",
+          "en": "hiệu chuẩn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "ENC-02",
+      "ten_loi": {
+        "vi": "RC8/RC8A encoder system down (85404671–85404678): không đọc được thông tin encoder của trục",
+        "en": "RC8 encoder system down errors"
+      },
+      "nhom_thiet_bi": "Tay máy DENSO – encoder / trục",
+      "dau_hieu": [
+        {
+          "vi": "Error log báo một trong các mã 85404671, 85404672, 85404673, 85404674, 85404675, 85404676, 85404677, 85404678 — số cuối chỉ trục J1 đến J8",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot không xác định được vị trí hiện tại của trục bị lỗi",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Màn hình thông tin encoder trên pendant full-size tô vòng tròn đỏ ở cột System Status cho trục bị ảnh hưởng",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin trong tay máy hết — pin encoder làm việc ở 3,6 V ±20%, áp thấp thì mất vị trí",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB xếp nguyên nhân số 1 và nêu ngưỡng 3,6 V ±20%",
+          "en": "Dead batteries in the robot arm"
+        },
+        {
+          "mo_ta_vi": "Motor vừa được thay hoặc vừa bị rút khỏi bộ dây điện bên trong tay máy",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Board biến đổi nguồn bên trong tay máy bị ngắt tạm thời",
+          "do_phoi_bien": "thap"
+        },
+        {
+          "mo_ta_vi": "Encoder của motor đã hỏng hẳn",
+          "do_phoi_bien": "thap"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Dùng pendant full-size mở màn hình thông tin encoder (mini pendant không hiển thị đủ chi tiết)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Xác định trục bị lỗi qua vòng tròn đỏ ở cột System Status"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Reset encoder cho các trục bị ảnh hưởng"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Tắt bật lại nguồn bộ điều khiển"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Hiệu chuẩn (CALSET) lại tất cả trục vừa reset"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Nếu lỗi do pin, đo và thay pin encoder trước rồi mới reset"
+        }
+      ],
+      "luu_y_tho": [
+        "Cần pendant loại đầy đủ; mini pendant chỉ hiện mã lỗi kèm cấp lỗi, không đủ để xem chi tiết",
+        "Muốn xem toàn bộ error log kèm chi tiết thì lấy một bản backup WinCAPS III mới của bộ điều khiển"
+      ],
+      "an_toan": [
+        "Đọc Legal Disclaimer của DENSO trước khi thao tác"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "CAL-01",
+        "BAT-03",
+        "BAT-04"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "DENSO RC8 Encoder System Down — DENSO Robotics Knowledge Base, Modified on Fri, Oct 11, 2024 at 6:22 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60001114905-encoder-system-down-failure",
+        "so_doc_gia": "60001114905",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "encoder system down",
+          "en": "mất hệ thống encoder",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "full-sized teaching pendant",
+          "en": "teach pendant loại đầy đủ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "cycle power",
+          "en": "tắt bật lại nguồn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "ENC-03",
+      "ten_loi": {
+        "vi": "Lỗi 644X encoder counter error: bộ điều khiển đếm vòng quay motor sai do encoder bị bẩn hoặc nhiễu",
+        "en": "644X encoder counter error"
+      },
+      "nhom_thiet_bi": "Tay máy DENSO – encoder / trục",
+      "dau_hieu": [
+        {
+          "vi": "Error log hiện một trong các mã 6441, 6442, 6443, 6444, 6445, 6446, 6447, 6448 — số cuối chỉ trục J1 đến J8",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot chạy lệch tốc độ/tốc độ không ổn định ở một trục",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Có dầu, nước hoặc dung dịch cắt gọt đọng quanh khu vực motor của trục bị lỗi",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Lỗi chỉ xuất hiện khi thiết bị gây nhiễu ở cạnh chạy: máy hàn (welder) hoặc đường dây cao áp đi song song với cáp encoder",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Chất lỏng xâm nhập vào encoder của motor (dầu, dung dịch cắt gọt, nước...)",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu đây là một trong hai nguyên nhân và là nguyên nhân đầu tiên",
+          "en": "Liquid inside the motor encoder"
+        },
+        {
+          "mo_ta_vi": "Nhiễu điện từ tác động lên tín hiệu encoder — từ máy hàn, đường dây cao áp đi sát",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu là nguyên nhân còn lại của cùng một mã lỗi",
+          "en": "Electrical noise affecting the encoder"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định trục bị báo lỗi 644X qua error log"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra xem có chất lỏng lọt vào encoder của motor trục đó không"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Nếu encoder bị vào nước/dầu: thay motor"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Nếu nghi do nhiễu: tìm và giảm/bỏ nguồn gây nhiễu (máy hàn, cáp cao áp) trước khi thay thế thiết bị"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Sau khi khắc phục, chạy thử và liên hệ hỗ trợ kỹ thuật DENSO nếu lỗi còn lặp lại"
+        }
+      ],
+      "luu_y_tho": [
+        "Đừng vội thay motor khi chưa loại trừ nguồn nhiễu — sửa nhiễu gần như luôn rẻ hơn thay motor",
+        "Ngoài Americas thì liên hệ trung tâm bảo hành DENSO tại địa phương, không liên hệ support@densorobotics.com"
+      ],
+      "an_toan": [
+        "Thao tác với nguồn gây nhiễu (đường cao áp, máy hàn) phải do người có chuyên môn điện thực hiện"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "ENC-02"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "RC7 Encoder Counter Error — DENSO Robotics Knowledge Base, Modified on Wed, Oct 16, 2024 at 8:38 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60001082418-rc7-encoder-counter-error",
+        "so_doc_gia": "60001082418",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "encoder counter error",
+          "en": "lỗi bộ đếm encoder",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "cutting fluid",
+          "en": "dung dịch cắt gọt",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "noise",
+          "en": "nhiễu điện từ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "CTL-01",
+      "ten_loi": {
+        "vi": "Báo 27A6 'Not executable due to fatal error': robot đứng yên, không thao tác được ở auto",
+        "en": "Fatal error 27A6 – not executable"
+      },
+      "nhom_thiet_bi": "Bộ điều khiển RC7 / RC7M",
+      "dau_hieu": [
+        {
+          "vi": "Pendant báo mã 27A6",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Không di chuyển được tay máy, không chạy được bất kỳ hoạt động nào ở auto",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Trước đó đã có một lỗi mức 5 hoặc cao hơn xảy ra mà chưa được khôi phục",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "27A6 chỉ là triệu chứng: có một lỗi mức 5 chưa được xử lý, người vận hành vẫn cho chạy nên bộ điều khiển chặn",
+          "do_phoi_bien": "cao",
+          "can_cu": "Nguyên văn phần Problem của bài KB: lỗi mức 5 đã xảy ra nhưng cố vận hành khi chưa khắc phục"
+        },
+        {
+          "mo_ta_vi": "Nguyên nhân gốc phổ biến phía sau 27A6 là mất dữ liệu encoder (641X) do pin encoder hết",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bài KB 641X liệt kê 27A6 là triệu chứng liên quan"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Ở màn hình trên cùng của teach pendant, bấm [F6 Set] để mở Settings (Main)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Bấm [F2 Log] để mở menu Log"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Bấm [F1 ErrLog] để mở menu ErrLog"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Dùng phím mũi tên lên/xuống tìm mã lỗi, xác định lỗi mức 5 thật sự gây chết controller"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Tra bảng mã lỗi và xử lý đúng lỗi đó; nếu 27A6 do 641X thì làm theo quy trình reset encoder rồi hiệu chuẩn lại"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Tắt bật lại nguồn bộ điều khiển sau khi đã khắc phục nguyên nhân gốc"
+        }
+      ],
+      "luu_y_tho": [
+        "Đừng mất thời gian với chính mã 27A6 — nó chỉ là cái chốt an toàn, phải tìm lỗi mức 5 đứng sau",
+        "Không xử lý xong lỗi mức 5 mà nạp lại chương trình rồi chạy tiếp thì controller lại chặn"
+      ],
+      "an_toan": [
+        "Lỗi mức 5 chặn toàn bộ hoạt động robot; tuyệt đối không tìm cách bỏ qua chốt an toàn để cho cell chạy tiếp"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "CTL-02",
+        "SPD-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Not executable due to fatal error - 27A6 — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 9:43 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698230-not-executable-due-to-fatal-error-27a6",
+        "so_doc_gia": "60000698230",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "fatal error",
+          "en": "lỗi nghiêm trọng (fatal)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "error log",
+          "en": "nhật ký lỗi",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "level 5 error",
+          "en": "lỗi cấp 5",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "CTL-02",
+      "ten_loi": {
+        "vi": "RC8 báo lỗi nhưng không rõ nguyên nhân: phải đọc error log và cô lập lỗi của lần cấp nguồn hiện tại",
+        "en": "Understanding the RC8 error log"
+      },
+      "nhom_thiet_bi": "Bộ điều khiển RC8 / RC8A / RC9",
+      "dau_hieu": [
+        {
+          "vi": "Controller rơi vào trạng thái lỗi, có nhiều mã lẫn lộn trên pendant",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Dùng mini pendant chỉ thấy mã lỗi kèm cấp lỗi, không thấy chi tiết",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Error log ghi nhận tới 1000 lỗi, lỗi mới đẩy lỗi cũ xuống dưới nên dễ đọc nhầm lỗi đã cũ",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Người sử dụng đọc cả danh sách lỗi mà không phân biệt lỗi của lần cấp nguồn hiện tại, nên xử lý nhầm lỗi đã khắc phục từ trước",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nhấn mạnh: chỉ lỗi sinh ra trong lần cấp nguồn hiện tại mới là lỗi cần quan tâm"
+        },
+        {
+          "mo_ta_vi": "Sai ngày giờ trong controller làm mốc thời gian ghi lỗi bị sai theo, gây nhầm thứ tự trước sau",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bài KB: error log dùng setting ngày giờ của controller; setting sai thì mốc ghi trong log sai"
+        },
+        {
+          "mo_ta_vi": "Lỗi mức 1–4 tự xử lý được (nhả nút dừng khẩn, bật nguồn motor...) nhưng mức 5 bắt buộc phải tắt bật lại nguồn sau khi sửa",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Từ màn hình chính của pendant full-size chọn Setting → Operation and Error Log → Error Log"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Tìm lỗi 85480003 (Instantaneous blackout detected) mới nhất trong log — đó chính là dấu hiệu của một lần cấp nguồn mới"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Ghi lại toàn bộ lỗi nằm phía trên mã 85480003 đó; chỉ nhóm lỗi này liên quan tới sự cố hiện tại"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Ưu tiên chú ý các lỗi mức 5 vì chúng chặn mọi hoạt động cho tới khi nguyên nhân được xử lý và nguồn được tắt bật lại"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Tra từng lỗi trong sổ tay lỗi hoặc liên hệ DENSO để có cách xử lý"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Cần xem toàn bộ log kèm chi tiết thì lấy một bản backup WinCAPS III mới của controller"
+        }
+      ],
+      "luu_y_tho": [
+        "85480003 nên xem như 'rac phân lần cấp nguồn' — nhớ mã này thì không bao giờ đọc nhầm lỗi cũ",
+        "Error log không phải thứ gây ra trạng thái lỗi, nó chỉ là bảng ghi chép",
+        "Nên đối chiếu ngày giờ controller trước khi tin vào thứ tự thời gian trong log"
+      ],
+      "an_toan": [
+        "Đọc Legal Disclaimer trước khi làm theo các bước"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "CTL-01",
+        "ENC-02",
+        "BAT-02"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "RC8 Understanding the Error Log — DENSO Robotics Knowledge Base, Modified on Wed, Oct 16, 2024 at 8:53 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60001147271-rc8-understanding-the-error-log",
+        "so_doc_gia": "60001147271",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "instantaneous blackout detected",
+          "en": "phát hiện mất tức thời",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "power cycle",
+          "en": "tắt bật lại nguồn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "mini pendant",
+          "en": "pendant loại nhỏ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "CTL-03",
+      "ten_loi": {
+        "vi": "RC8A/robot mới nhập từ Nhật báo 854A1384, 854A1385 lỗi Auto Enable vì để nguồn I/O ở chế độ ngoài",
+        "en": "New RC8A Auto Enable error / external power"
+      },
+      "nhom_thiet_bi": "Bộ điều khiển RC8 / RC8A / RC9",
+      "dau_hieu": [
+        {
+          "vi": "Vừa nhận robot mới, bật lên là báo lỗi liên quan tín hiệu Auto Enable",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Controller không khởi động sạch, luôn kèm lỗi I/O",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Pendant đang hiển thị tiếng Nhật, thao tác không quen",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Cấu hình xuất xưởng để Mini I/O lấy nguồn ngoài (external power) trong khi cell chưa cấp nguồn đó, nên tín hiệu Auto Enable không đạt",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: lỗi xuất hiện nếu nguồn ngoài không được cấp; khắc phục bằng cách chuyển sang internal mode"
+        },
+        {
+          "mo_ta_vi": "Ngôn ngữ controller là tiếng Nhật làm người vận hành không tìm được mục cài đặt để sửa",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Bấm LOCK ở phần trên pendant để khóa, bấm Cancel để xóa lỗi"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Vào F[6] Setting → F[3] Pendant → F[1] Language, chọn English rồi bấm OK"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Xác nhận đổi ngôn ngữ, chọn phương án trên cùng để áp dụng khi khởi động lại, bấm OK"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Tắt nguồn bộ điều khiển, chờ đủ 10 giây rồi bật lại",
+          "thoi_gian_giay": 10
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Sau khi khởi động lại, lỗi 854A1384/854A1385 vẫn hiện; bấm LOCK, bấm Cancel xóa lỗi"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Từ màn hình chính pendant vào IO → Aux → IO Parameters, sửa tham số số 59 thành Internal (1), bấm OK"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Tắt nguồn controller, chờ 10 giây rồi bật lại",
+          "thoi_gian_giay": 10
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Kiểm tra: controller khởi động không còn báo lỗi là đạt"
+        }
+      ],
+      "luu_y_tho": [
+        "Đây là việc của lần đưa vào sử dụng, không phải sửa chữa; làm một lần khi commissioning rồi lưu lại cấu hình",
+        "Nếu cell thật sự cần nguồn I/O ngoài thì đấu nguồn ngoài đúng chuẩn thay vì chuyển internal"
+      ],
+      "an_toan": [
+        "Thay đổi tham số I/O phải do người được đào tạo thực hiện sau khi đã khóa pendant"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "IO-01",
+        "NET-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Issues with brand new RC8A — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 9:36 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698282-issues-with-brand-new-rc8a",
+        "so_doc_gia": "60000698282",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "Auto Enable signal",
+          "en": "tín hiệu cho phép chạy auto",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "internal power",
+          "en": "nguồn trong",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "commissioning",
+          "en": "chạy thử đưa vào sử dụng",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "BAT-01",
+      "ten_loi": {
+        "vi": "RC7/RC7M hết pin bộ nhớ: pendant báo 'Time to change controller backup battery', mất pin là mất chương trình, tham số và dữ liệu CAL",
+        "en": "Replacing memory backup battery RC7/RC7M"
+      },
+      "nhom_thiet_bi": "Pin lưu trữ dữ liệu robot",
+      "dau_hieu": [
+        {
+          "vi": "Pendant hiện message 'Time to change controller backup battery' khi đã quá 2 năm kể từ lần thay pin gần nhất",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Mất chương trình, tham số hoặc dữ liệu CAL sau khi cắt nguồn controller",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot đứng và phải có người của DENSO can thiệp mới khôi phục được",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin bộ nhớ có tuổi thọ giới hạn và không được thay định kỳ; pin này giữ dữ liệu khi controller tắt điện",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu ngay trong Overview: battery has a limited lifetime and must be replaced regularly"
+        },
+        {
+          "mo_ta_vi": "Làm quá chậm trong cửa sổ 3 phút khi tháo pin cũ, khiến dữ liệu bị mất dù đã chuẩn bị pin mới",
+          "do_phoi_bien": "trung",
+          "can_cu": "Caution của bài KB: hoàn thành bước 5–7 trong vòng 3 phút, lâu hơn là mất dữ liệu bộ nhớ"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Lưu toàn bộ dữ liệu bộ nhớ đang có trong controller ra máy tính trước khi thay pin",
+          "dung_cu": "PC có WinCAPS III"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Chuẩn bị sẵn pin bộ nhớ mới trước khi tháo",
+          "dung_cu": "410076-0261 (pin bộ nhớ RC7), tua vít chữ thập (Phillips)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Bật nguồn controller, chờ ít nhất 1 phút rồi tắt lại",
+          "thoi_gian_giay": 60
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Tháo 2 ốc nắp che và rút nắp cùng pin dự phòng ra"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Rút giắc pin bộ nhớ khỏi controller"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Gắn pin mới lên nắp che",
+          "thoi_gian_giay": 180
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Cắm giắc pin mới vào controller — hoàn thành bước 5, 6, 7 trong vòng 3 phút"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Lắp nắp che pin và siết ốc"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Cài lại ngày thay pin bộ nhớ lần kế tiếp trên controller"
+        }
+      ],
+      "luu_y_tho": [
+        "RC7/RC7M khác RC8/RC8A: RC8 không có pin bộ nhớ, chỉ có pin đồng hồ",
+        "Bước 3 (bật 1 phút rồi tắt) là để bộ nhớ còn được 'nạp' trước khi rút pin, không phải bước thừa",
+        "Không chắc mã pin cho đúng tay máy mình thì dừng lại hỏi đại diện DENSO"
+      ],
+      "an_toan": [
+        "Nếu không thay pin bộ nhớ, dữ liệu đặc thù robot trong memory sẽ mất; khôi phục đòi hỏi người của DENSO can thiệp",
+        "Không để dây dẫn pin bị kẹp giữa nắp che hoặc chi tiết bên trong — có thể gây ngắn mạch, hỏng hóc ngoài ý muốn",
+        "California, Mỹ: pin perchlorate, xử lý theo quy định chất thải nguy hại (dtsc.ca.gov/hazardouswaste/perchlorate)"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "BAT-02",
+        "PM-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Replacing  Memory backup battery (RC7/RC7M) — DENSO Robotics Knowledge Base, Modified on Tue, Mar 4, 2025 at 7:51 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698231-replacing-memory-backup-battery-rc7-rc7m-",
+        "so_doc_gia": "60000698231",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "memory backup battery",
+          "en": "pin dự phòng bộ nhớ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "harness",
+          "en": "dây/giắc nối",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "CAL data",
+          "en": "dữ liệu hiệu chuẩn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "BAT-02",
+      "ten_loi": {
+        "vi": "RC8/RC8A hết pin đồng hồ bên trong: sai ngày giờ, báo nhầm lỗi Change Battery, có thể dừng tức thời khi robot đang chạy",
+        "en": "RC8/RC8A internal clock battery replacement"
+      },
+      "nhom_thiet_bi": "Pin lưu trữ dữ liệu robot",
+      "dau_hieu": [
+        {
+          "vi": "Ngày giờ trên controller hiển thị sai sau khi tắt nguồn",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Controller báo nhầm lỗi Change Battery",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot có thể dừng tức thời (immediate stop) khi đang chạy",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Đã qua 10 năm tuổi thọ pin đồng hồ hoặc kỳ kiểm tra 2 năm một cảnh báo sắp hết hạn",
+          "kieu": "do_luong"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin duy trì đồng hồ bên trong cạn; controller RC8/RC8A không có pin bộ nhớ nhưng có pin này, và pin hết thì đồng hồ bị khởi tạo lại khi tắt nguồn",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu rõ lifetime pin đồng hồ là 10 năm và hậu quả khi pin yếu"
+        },
+        {
+          "mo_ta_vi": "Mốc thời gian trong error log vì thế bị sai theo, gây khó chẩn đoán",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Kiểm tra lịch thay pin: vào màn hình kế hoạch bảo dưỡng pin trên pendant (Displaying and Changing Controller Battery Maintenance Schedule Screen, hoặc Setting the next Battery Replacement Date với mini pendant)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Chuẩn bị pin đồng hồ mới",
+          "dung_cu": "410076-0401 (pin đồng hồ RC8)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Tháo cụm quạt làm mát theo hướng mũi tên"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Cắm pin đồng hồ mới vào một đầu nối còn trống trước khi rút pin cũ"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Rút đầu nối pin cũ và lấy pin cũ ra khỏi controller"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Gắn pin đồng hồ mới vào vị trí"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Lắp lại cụm quạt làm mát theo hướng mũi tên"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Cài lại ngày giờ controller và đặt lại ngày thay pin kế tiếp"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Đối chiếu lại error log xem mốc thời gian đã đúng chưa"
+        }
+      ],
+      "luu_y_tho": [
+        "Ở kỳ kiểm tra 2 năm một, nếu hạn thay pin tới trước kỳ kiểm tra sau thì phải gọi dịch vụ DENSO ngay, không chờ tới kỳ",
+        "Thay pin đồng hồ không làm mất dữ liệu vị trí; đừng nhầm với pin encoder"
+      ],
+      "an_toan": [
+        "Bài KB để trống nhiều bước trong video hướng dẫn (chỉ đánh số, không có chữ) — thao tác thực tế phải theo Owner's Manual 005907, không làm theo trí nhớ",
+        "Rủi ro điện giật khi mở controller: phải tắt nguồn và do người có chuyên môn thực hiện"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "BAT-01",
+        "CTL-02",
+        "PM-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Robot Controller Battery Replacement for the Internal Clock (RC8/RC8A) — DENSO Robotics Knowledge Base, Modified on Fri, Aug 22, 2025 at 10:57 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698281-robot-controller-battery-replacement-for-the-internal-clock-rc8-rc8a-",
+        "so_doc_gia": "60000698281",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "internal clock",
+          "en": "đồng hồ thời gian thực bên trong",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "biennial inspection",
+          "en": "kiểm tra hai năm một lần",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "cooling fan unit",
+          "en": "cụm quạt làm mát",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "BAT-03",
+      "ten_loi": {
+        "vi": "Tay máy HS hết pin encoder: phải thay cặp pin dự phòng để giữ dữ liệu vị trí trong encoder",
+        "en": "HS series encoder battery replacement"
+      },
+      "nhom_thiet_bi": "Pin lưu trữ dữ liệu robot",
+      "dau_hieu": [
+        {
+          "vi": "Đã tới hạn 2 năm kể từ lần thay pin encoder gần nhất",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Controller báo mất vị trí tham chiếu trục (641X/8540467X) khi tắt nguồn",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Đo pin thấp hơn mức 3,6 V cấp cho encoder",
+          "kieu": "do_luong"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin dự phòng nuôi memory của encoder tuyệt đối hết hạn sử dụng, không còn giữ được dữ liệu vị trí",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: encoder lưu dữ liệu vị trí, pin dự phòng cấp điện cho memory encoder, phải thay định kỳ"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Chuẩn bị 2 pin mới — luôn thay cả cặp pin cùng lúc",
+          "dung_cu": "410679-0010 (pin encoder, bộ 2), lục giác Allen"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Tắt nguồn bộ điều khiển"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Tháo nắp che cụm tay máy: 4 ốc lục giác đầu trụ M3x8"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Rút pin cũ thứ nhất khỏi board pin và lấy ra khỏi giá đỡ"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Cắm pin mới thứ nhất vào đúng board vừa rút, đặt vào giá đỡ"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Rút pin cũ thứ hai khỏi board pin và lấy ra khỏi giá đỡ"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Cắm pin mới thứ hai vào board và đặt vào giá đỡ"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Lắp lại nắp che, siết ốc M3x8 theo lực 1,6 ± 0,3 N·m",
+          "dung_cu": "lục giác Allen"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Cài lại ngày thay pin kế tiếp trên controller"
+        }
+      ],
+      "luu_y_tho": [
+        "Áp dụng cho HS-035A1/045A1/055A1 và HS-035A0/045A0/055A0",
+        "Làm lệch từng pin một (thay xong pin 1 mới rút pin 2) là điểm cốt tử của quy trình này",
+        "Loại bụi/chống nước hoặc cleanroom có gioăng làm kín ở nắp — coi chừng mất hoặc kẹp gioăng khi lắp"
+      ],
+      "an_toan": [
+        "Không rút cả hai pin cùng lúc — mất dữ liệu vị trí encoder, dẫn tới phải hiệu chuẩn lại và có thể dạy lại vị trí",
+        "Phải thay cả hai pin một lúc; thay lẻ sẽ làm tuổi thọ pin ngắn lại"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "BAT-04",
+        "BAT-05",
+        "ENC-01",
+        "CAL-01",
+        "PM-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "HS Series Encoder Battery Replacement — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 9:54 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698514-hs-series-encoder-battery-replacement",
+        "so_doc_gia": "60000698514",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "electronic absolute encoder",
+          "en": "encoder tuyệt đối điện tử",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "battery board",
+          "en": "board pin",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "packing for sealing",
+          "en": "gioăng làm kín",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "BAT-04",
+      "ten_loi": {
+        "vi": "Tay máy HM hết pin encoder: thay từng pin một để không mất dữ liệu vị trí trục",
+        "en": "HM series encoder battery replacement"
+      },
+      "nhom_thiet_bi": "Pin lưu trữ dữ liệu robot",
+      "dau_hieu": [
+        {
+          "vi": "Đến hạn thay pin encoder theo kỳ kiểm tra hai năm",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Robot HM báo lỗi mất hệ thống encoder sau khi cắt nguồn",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin dự phòng nuôi memory của encoder servomotor cạn, dữ liệu vị trí bị mất",
+          "do_phoi_bien": "cao",
+          "can_cu": "Overview của bài KB HM nêu cùng cơ chế như các dòng khác"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Chuẩn bị 2 pin mới cho đợt thay",
+          "dung_cu": "410679-0010 (pin encoder, bộ 2), lục giác Allen"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Tắt nguồn bộ điều khiển"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Tháo 4 ốc lục giác đầu trụ M3x8 để mở nắp cụm tay máy"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Rút pin cũ thứ nhất khỏi board pin, lấy ra khỏi giá đỡ"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Cắm pin mới thứ nhất vào board vừa rút, đặt vào giá đỡ"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Rút pin cũ thứ hai, lấy ra khỏi giá đỡ"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Cắm pin mới thứ hai vào board, đặt vào giá đỡ"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Lắp nắp che và siết ốc M3x8 mô-men 1,6 ± 0,3 N·m"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Cài lại ngày thay pin kế tiếp trên RC7 hoặc RC8/RC8A"
+        }
+      ],
+      "luu_y_tho": [
+        "Bài KB áp dụng cho HM-40*** và HM-4A***",
+        "Bản HM gần như trùng bản HS; khi tìm tài liệu gốc thì tra theo đúng series để lấy đúng số trang manual"
+      ],
+      "an_toan": [
+        "Không rút cả hai pin cùng lúc vì sẽ mất dữ liệu vị trí encoder",
+        "Loại chống bụi/nước có gioăng làm kín ở nắp: tránh làm mất gioăng"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "BAT-03",
+        "BAT-05",
+        "ENC-01",
+        "CAL-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "HM Series Encoder Battery Replacement — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 12:15 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698516-hm-series-encoder-battery-replacement",
+        "so_doc_gia": "60000698516",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "servomotor",
+          "en": "servo motor",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "holder",
+          "en": "giá đỡ pin",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "socket-head bolt",
+          "en": "ốc lục giác đầu trụ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "BAT-05",
+      "ten_loi": {
+        "vi": "Tay máy VP (SCARA) thay bộ 3 pin encoder: phải để nguồn controller BẬT và chỉ tắt nguồn motor bằng nút dừng khẩn",
+        "en": "VP series encoder battery replacement"
+      },
+      "nhom_thiet_bi": "Pin lưu trữ dữ liệu robot",
+      "dau_hieu": [
+        {
+          "vi": "Đến kỳ kiểm tra hai năm, pin encoder VP chưa từng được thay",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Robot VP mất tham chiếu trục sau khi cắt nguồn",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Pin dự phòng memory encoder hết hạn — cùng cơ chế chung của các dòng DENSO",
+          "do_phoi_bien": "cao",
+          "can_cu": "Overview của bài KB VP"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Chuẩn bị bộ 3 pin mới",
+          "dung_cu": "410611-0070 (pin encoder VP, bộ 3), tua vít chữ thập (Phillips)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "BẬT nguồn bộ điều khiển (với VP, tắt nguồn controller khi thay pin có thể làm mất dữ liệu vị trí encoder)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Tắt nguồn motor bằng cách bấm nút EMERGENCY STOP trên teach pendant hoặc mini pendant cho tới khi nó khóa ở vị trí dừng"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Tháo nắp che cụm tay máy"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Thay từng pin cũ bằng pin mới, một pin một, không rút cả ba cùng lúc"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Lắp lại nắp che, siết ốc Cross pan-head theo mô-men 0,59 N·m"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Nhả nút dừng khẩn (xoay theo chiều kim đồng hồ) và cài lại ngày thay pin kế tiếp"
+        }
+      ],
+      "luu_y_tho": [
+        "VP khác HS/HM ở chỗ nguồn controller phải bật khi thay pin — nếu làm theo thói quen của dòng HS sẽ mất dữ liệu",
+        "Áp dụng cho VP-6242 và VP-5243",
+        "Phải thay đủ cả 3 pin một lúc, thay lẻ làm pin mới chóng hết"
+      ],
+      "an_toan": [
+        "Không rút đồng thời cả ba pin trước khi cắm pin mới — mất dữ liệu vị trí encoder",
+        "Chỉ tắt nguồn motor bằng nút dừng khẩn, không cắt nguồn controller khi đang thay pin"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "BAT-03",
+        "BAT-04",
+        "ENC-01",
+        "CAL-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "VP Series Encoder Battery Replacement — DENSO Robotics Knowledge Base, Modified on Thu, Jul 29, 2021 at 6:19 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698594-vp-series-encoder-battery-replacement",
+        "so_doc_gia": "60000698594",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "EMERGENCY STOP",
+          "en": "nút dừng khẩn cấp",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "cross pan-head screw",
+          "en": "ốc đầu Cross pan",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "robot unit",
+          "en": "cụm tay máy",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "CAL-01",
+      "ten_loi": {
+        "vi": "VS-6556/6577 phải làm CALSET sau khi thay motor hoặc pin encoder chết: robot không còn biết vị trí gốc của từng trục",
+        "en": "VS-6556/6577 robot calibration (CALSET)"
+      },
+      "nhom_thiet_bi": "Hiệu chuẩn trục robot (CALSET)",
+      "dau_hieu": [
+        {
+          "vi": "Robot vừa thay motor hoặc pin encoder chết làm mất dữ liệu vị trí trong encoder",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Kẹp/gắp lệch so với vị trí đã dạy dù chương trình không đổi",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Controller yêu cầu hiệu chuẩn vì không còn dữ liệu tham chiếu trục",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Dữ liệu CALSET là riêng cho từng robot; khi encoder mất vị trí tham chiếu thì toàn bộ liên hệ giữa góc trục và tọa độ không gian mất theo",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: CALSET phải làm khi thay motor hoặc pin encoder chết làm mất dữ liệu vị trí encoder; CALSET data is different on each robot"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Chuẩn bị dụng cụ và jig",
+          "dung_cu": "tua vít chữ thập (Phillips), lục giác Allen, jig CALSET 410192-0010 cho trục 6"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Làm bước tiền đề: nhả phanh trục (xem bài How to release axis brake RC8)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Trục 1: quay trục tới chặn cơ khí phía dương (ngược chiều kim đồng hồ khi nhìn từ trên xuống)"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Trục 2: quay trục tới chặn cơ khí phía âm"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Trục 3: quay trục tới chặn cơ khí phía dương"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Trục 4: tháo nắp che motor trục 3 và tháo ốc CALSET"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Nhả phanh trục 4"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Vặn ốc CALSET vào đầu trục 3 và dùng chính ốc đó làm jig CALSET, siết mô-men 2,9 N·m ± 20%"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Sau khi CALSET xong trục 4, lắp lại ốc CALSET vào vị trí và siết 1,0 N·m ± 20%"
+        },
+        {
+          "thu_tu": 10,
+          "hanh_dong_vi": "Trục 5: quay tới chặn cơ khí phía dương (phía trên cùng của cánh tay trục 5)"
+        },
+        {
+          "thu_tu": 11,
+          "hanh_dong_vi": "Trục 6: lắp chốt chặn vào jig CALSET trục 6, nhả phanh trục 6, gắn jig lên mặt bích trục 6"
+        },
+        {
+          "thu_tu": 12,
+          "hanh_dong_vi": "Xác định vị trí CALSET trục 6 là điểm chốt chặn chạm vào ốc (A) khi xoay mặt bích trục 6"
+        },
+        {
+          "thu_tu": 13,
+          "hanh_dong_vi": "Thực hiện lệnh CALSET trên menu RC8 và kiểm tra lại vị trí các điểm trong chương trình trước khi chạy auto"
+        },
+        {
+          "thu_tu": 14,
+          "hanh_dong_vi": "Sao lưu dữ liệu CALSET mới — dữ liệu này là riêng của từng robot và khách hàng phải tự quản lý"
+        }
+      ],
+      "luu_y_tho": [
+        "Với trục 4, vị trí CALSET là điểm notch (rãnh) của cánh tay thứ hai chạm đầu ốc CALSET khi xoay cánh tay đó",
+        "Dòng cleanroom có thêm bước ở trục 5 và trục 6",
+        "Nhớ cất gioăng/nắp khi tháo — dễ mất ốc CALSET và jig"
+      ],
+      "an_toan": [
+        "Nếu thấy mình không đủ năng lực hoặc chưa từng học lớp training CALSET thì dừng lại và liên hệ đại diện DENSO Robotics",
+        "Tuyệt đối không dùng ốc khác thay cho ốc CALSET — sẽ gây sai lệch vị trí khi hiệu chuẩn",
+        "Đọc kỹ các lưu ý về CALSET cho dòng VS trong manual 005450 trước khi làm"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "ENC-02",
+        "CAL-02",
+        "BAT-03"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "VS-6556 / 6577 Robot Calibration (CALSET) — DENSO Robotics Knowledge Base, Modified on Tue, Oct 22, 2024 at 6:38 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698513-vs-6556-6577-robot-calibration-calset-",
+        "so_doc_gia": "60000698513",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "CALSET",
+          "en": "hiệu chuẩn gốc trục",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "mechanical stop",
+          "en": "chặn cơ khí",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "flange",
+          "en": "mặt bích",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "axis brake",
+          "en": "phanh trục",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "CAL-02",
+      "ten_loi": {
+        "vi": "Không biết làm CALSET cho đúng dòng robot đang có: lạc tài liệu hiệu chuẩn khi VS/HS/HM/VP/XR lẫn lộn trong cell",
+        "en": "How do I perform a CALSET for the robot"
+      },
+      "nhom_thiet_bi": "Hiệu chuẩn trục robot (CALSET)",
+      "dau_hieu": [
+        {
+          "vi": "Robot vừa reset encoder nhưng không có hồ sơ CALSET cho đúng model",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Người vận hành tra manual theo series nhưng không tìm thấy mục hiệu chuẩn ở chương 2.4",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Trong cell có nhiều series (VM, VS, VP, HM, HS, HSR, XR) nên dễ lấy nhầm quy trình",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Quy trình CALSET khác nhau theo series tay máy nên áp dụng quy trình của series khác cho kết quả sai",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB liệt kê riêng 9 đường manual cho từng series (VM, VS, VS-6556/6577, VP, HM, HSR, HS, HSA1, XR)"
+        },
+        {
+          "mo_ta_vi": "Không sao lưu dữ liệu CALSET định kỳ, tới khi cần thì không còn bản gốc để đối chiếu",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Đọc model chính xác trên nhãn tay máy (VM/VS/VP/HM/HS/HSR/HSA1/XR)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Mở manual cài đặt XXX_inst-e.pdf tương ứng với model, chương 2.4 (ví dụ HS-E thì mở HSE_inst-e.pdf)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Nếu dùng VS-6556/6577 thì theo manual 005449 và bài CALSET riêng của series đó"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Làm hiệu chuẩn theo đúng trình tự từng trục trong manual của series đó"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Sao lưu dự án để lưu dữ liệu CALSET mới, đặt lịch sao lưu định kỳ"
+        }
+      ],
+      "luu_y_tho": [
+        "Quy ước tên file manual là <series>_inst-e.pdf — nhớ đúng series là tìm ra file",
+        "Nên in/đính kèm đường manual vào hồ sơ từng robot trong cell để lần sau khỏi tra lại"
+      ],
+      "an_toan": [
+        "CALSET sai quy trình cho series khác có thể cho vị trí lệch mà không báo lỗi — phải chạy thử ở tốc độ thấp và kiểm tra vị trí trước khi auto"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "CAL-01",
+        "ENC-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "How do I calibrate or home a DENSO Robotics robot? — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 12:23 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698515-how-do-i-perform-a-calset-for-the-robot-",
+        "so_doc_gia": "60000698515",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "owner's manual",
+          "en": "sổ tay vận hành",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "installation manual",
+          "en": "manual lắp đặt",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "backup project",
+          "en": "sao lưu dự án",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "IO-01",
+      "ten_loi": {
+        "vi": "RC7M: một đầu ra I/O không hoạt động do cầu chì trên board mini I/O đứt vì tải bị chập hoặc kéo quá dòng 24 V",
+        "en": "Check I/O fuses on RC7M controller"
+      },
+      "nhom_thiet_bi": "Mạch I/O bộ điều khiển",
+      "dau_hieu": [
+        {
+          "vi": "Một cổng/ nhóm đầu ra không đóng được tải dù chương trình đã xuất lệnh",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Cầu chì trên board mini I/O đứt — đây là vị trí dễ hỏng nhất trong controller",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Thân cầu chì trong suốt nhìn thấy filament đứt",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Lỗi chỉ biến mất sau khi khởi động lại controller với các polyswitch (cầu chì tự reset) ở khối đầu vào"
+        },
+        {
+          "vi": "Tín hiệu vào của cảm biến gần đó cũng mất vì toàn bộ khối input được bảo vệ bằng polyswitch"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Một đầu ra bị chập, gây dòng tăng vọt qua port đó và làm cầu chì đứt",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: fuses typically blow when a particular output is shorted"
+        },
+        {
+          "mo_ta_vi": "Kéo quá nhiều công suất qua I/O, hoặc thiết bị dùng nguồn 24 V của controller lấy quá dòng cho phép",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu cả hai khả năng này trong câu đầu tiên"
+        },
+        {
+          "mo_ta_vi": "Polyswitch tự reset nên hiện tượng 'tự hết' khi reboot che mất nguyên nhân quá dòng chưa được xử lý",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định đầu ra/cổng nào mất tác dụng để suy ra cầu chì tương ứng theo bảng chức năng cầu chì của RC7M"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Tháo nắp che trên cùng của controller để vào được board mini I/O",
+          "dung_cu": "tua vít chữ thập (Phillips)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Kiểm tra liên tục ngay tại 2 pads kim loại trên đầu cầu chì mà không cần tháo cầu chì",
+          "dung_cu": "Đồng hồ đo (continuity)"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Nếu cần, tháo cầu chì ra và đo ở các chân phía dưới; với cầu chì thân trong suốt có thể nhìn trực tiếp"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Thay cầu chì đúng chủng loại cho mạch đó"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Tìm và xử lý nguyên nhân quá dòng (chập ở dây ra, tải vượt dòng nguồn 24 V) trước khi cho chạy lại"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Với polyswitch ở khối đầu vào: khởi động lại controller để reset, sau đó xác nhận tín hiệu vào đã trở lại"
+        }
+      ],
+      "luu_y_tho": [
+        "RC7M có nhiều cầu chì nằm ở nhiều vị trí khác nhau trong controller — nhìn một chỗ không kết luận được",
+        "Polyswitch chỉ 'tự chữa' triệu chứng; nếu đứt lặp lại cùng một mạch thì phải soi dây ra ngoài cell",
+        "Bài KB đi kèm một file PDF chi tiết về cầu chì RC7M — nên lưu kèm hồ sơ thiết bị"
+      ],
+      "an_toan": [
+        "Mở nắp controller khi có điện có rủi ro điện giật; phải cắt nguồn trước khi tháo board",
+        "Không thay cầu chì bằng dây đồng hoặc cầu chì dòng cao hơn — mất tác dụng bảo vệ quá dòng"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "PWR-01",
+        "CTL-03",
+        "SAF-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Check I/O fuses on RC7M controller — DENSO Robotics Knowledge Base, Modified on Wed, Mar 2, 2022 at 12:22 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000714733-check-i-o-fuses-on-rc7m-controller",
+        "so_doc_gia": "60000714733",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "polyswitch",
+          "en": "cầu chì tự reset (polyswitch)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "continuity",
+          "en": "thông/mạch (đo liên tục)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "mini I/O board",
+          "en": "board I/O nhỏ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "NET-01",
+      "ten_loi": {
+        "vi": "Báo 8150202C 'specified field network device does not exist': khai sai loại card fieldbus trong dự án WinCAPS III",
+        "en": "Error 8150202C field network device does not exist"
+      },
+      "nhom_thiet_bi": "Mạng fieldbus / truyền thông PLC",
+      "dau_hieu": [
+        {
+          "vi": "Error log hiện 8150202C trên RC8/RC8A",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Controller không giao tiếp được với PLC qua mạng dù cáp đã cắm",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "I/O từ fieldbus không đổi trạng thái khi PLC thay đổi",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Trong dự án, thiết bị fieldbus được chọn không khớp với card thực cắm trong controller",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: lỗi nghĩa là field bus được chỉ định trong project chưa được set đúng"
+        },
+        {
+          "mo_ta_vi": "Cell không có card truyền thông bổ sung (DeviceNet, EtherNet/IP, CC-Link...) nhưng dự án lại khai có — trường hợp này phải chọn Mini IO",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Đã sửa tham số nhưng chưa gửi xuống controller hoặc chưa khởi động lại nên lỗi còn nguyên",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Mở một bản dự án WinCAPS III mới (upload lại từ controller là tốt nhất)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Vào Project → Properties"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Chọn tab I/O, bấm mũi tên dropdown cạnh mục Device"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Chọn đúng loại card fieldbus đang cắm thật trong controller; nếu không có card nào thì chọn Mini IO rồi bấm OK"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Vào Connect → Transfer Data, mở rộng Parameter, tích chọn I/O rồi bấm Send"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Khởi động lại bộ điều khiển sau khi tải xong thay đổi"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Kiểm tra: lỗi biến mất sau khi reboot và I/O fieldbus hoạt động trở lại"
+        }
+      ],
+      "luu_y_tho": [
+        "Luôn upload dự án mới trước khi sửa — sửa bản cũ trên máy tính rồi nạp xuống dễ ghi đè mất cấu hình đang chạy",
+        "Card fieldbus phải khớp cả tên và thế hệ trong dropdown Device, không chỉ đúng loại mạng"
+      ],
+      "an_toan": [
+        "Sửa tham số I/O ảnh hưởng tới tín hiệu liên động với PLC — phải báo cho bộ điện/PLC trước khi nạp và reboot"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "PGM-01",
+        "IO-01",
+        "HMI-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "DENSO RC8 controller error 8150202C troubleshooting guide — DENSO Robotics Knowledge Base, Modified on Fri, Oct 11, 2024 at 6:34 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698296-error-8150202c-specified-field-network-device-does-not-exist-for-rc8-rc8a-",
+        "so_doc_gia": "60000698296",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "field bus",
+          "en": "mạng fieldbus",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "transfer data",
+          "en": "truyền dữ liệu lên/xuống controller",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "dropdown",
+          "en": "danh sách thả",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "HMI-01",
+      "ten_loi": {
+        "vi": "Bấm [PANEL] trên pendant hiện 80800001 'main.pns is not found': thiếu màn hình vận hành trong controller",
+        "en": "Error 80800001 main.pns is not found"
+      },
+      "nhom_thiet_bi": "Chương trình robot / WinCAPS III",
+      "dau_hieu": [
+        {
+          "vi": "Bấm nút [PANEL] trên teach pendant thì hiện thông báo lỗi",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Error log ghi mã 80800001",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Thao tác viên không mở được màn hình điều khiển riêng của cell",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "File panel (.pns) chưa được chuyển vào controller cùng với các file chương trình",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: phải chắc chắn transfer file .pns vào controller, chúng nằm trong danh sách file khi transfer"
+        },
+        {
+          "mo_ta_vi": "Màn hình cấp cao nhất không đặt tên là main.pns — controller luôn tìm đúng tên này",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: top-level panel screen must always be titled main.pns"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Kiểm tra dự án WinCAPS III có chứa các file .pns của màn hình vận hành hay không"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Đổi tên màn hình cấp cao nhất thành main.pns nếu đang đặt tên khác"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Chuyển file panel sang controller cùng đợt transfer file chương trình"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Từ main.pns, dùng lệnh PAGECHANGE để đi tới các màn hình phụ; các màn hình phụ đặt tên theo quy ước như chương trình thường"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Bấm [PANEL] (nút F5 trên pendant) để xác nhận mở được màn hình"
+        }
+      ],
+      "luu_y_tho": [
+        "Tên main.pns là bắt buộc, không phải khuyến nghị — đổi sang tên khác là lỗi quay lại",
+        "File panel được liệt kê cùng file chương trình khi transfer, nên hay bị bỏ quên khi chỉ transfer chương trình chính"
+      ],
+      "an_toan": [
+        "Không tự ý bỏ màn hình panel để chuyển sang thao tác bằng pendant ở chế độ auto — mất đi lớp giới hạn thao tác dành cho vận hành viên"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "PGM-02",
+        "PGM-01",
+        "SAF-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Error: Operation panel main page (Main.pns) is not found — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 12:13 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698298-error-operation-panel-main-page-main-pns-is-not-found",
+        "so_doc_gia": "60000698298",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "panel file",
+          "en": "file màn hình vận hành",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "top-level screen",
+          "en": "màn hình cấp cao nhất",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "function key",
+          "en": "phím chức năng",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "SPD-01",
+      "ten_loi": {
+        "vi": "Báo 84204061–84204068 command speed limit error: giá trị lệnh vượt giới hạn tốc, tất cả trục dừng khẩn và tắt nguồn motor",
+        "en": "Command speed limit error"
+      },
+      "nhom_thiet_bi": "Bộ điều khiển RC8 / RC8A / RC9",
+      "dau_hieu": [
+        {
+          "vi": "Toàn bộ trục bị dừng khẩn cấp và nguồn motor bị tắt ngay khi robot bắt đầu chạy",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Error log hiện một trong các mã 84204061, 84204062, 84204063, 84204064, 84204065, 84204066, 84204067, 84204068 — số cuối chỉ trục J1 đến J8",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Lỗi lặp lại ở cùng một đoạn CP-motion hoặc Pass-motion của chương trình",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Lỗi quay lại ngay sau khi gửi/nạp project data xuống controller, dù chương trình không đổi — giá trị tối ưu tốc độ bị đưa về mặc định",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Giá trị tối ưu tốc độ sinh ra lệnh vượt giới hạn tốc; hay gặp vì settings optimization bị revert về mặc định sau khi gửi dữ liệu dự án",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: Double check your optimization settings after sending the project data; it is likely you may have reverted them to the default values"
+        },
+        {
+          "mo_ta_vi": "Khai sai payload và offsets tâm trọng (CoG) so với dụng cụ gắp thực tế nên tính toán tốc độ trục bị sai",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB yêu cầu xác nhận Payload và offsets tâm trọng (CoG) đúng với ứng dụng ở cùng màn hình Config"
+        },
+        {
+          "mo_ta_vi": "Ở CP/Pass motion, tốc độ từng trục có thể thay đổi rất nhanh để đạt đích và tư thế TCP, nên dễ chạm ngưỡng",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bài KB giải thích cơ chế này ngay trong phần Problem"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Chuyển controller sang chế độ MANUAL (bắt buộc để sửa được tham số này)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Từ màn hình trên cùng của pendant bấm nút ARM"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Bấm Aux rồi bấm Config"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Xác nhận Payload và offsets CoG khớp với dụng cụ gắp/gắp thực tế của cell"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Cuộn xuống Config Parameter số 8, bấm Edit"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Chọn đúng chế độ Optimal Speed Control theo mô tả trong manual, bấm OK hai lần"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "Hoặc làm qua WinCAPS III: mở dự án (upload mới là tốt nhất) → Project → Parameter → chọn mode mong muốn → OK → nạp parameter xuống controller"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Chạy thử lại đoạn chương trình trước đó bị lỗi ở tốc độ thấp, rồi tăng dần"
+        }
+      ],
+      "luu_y_tho": [
+        "Nghi ngờ 'bị về mặc định' trước tiên — mỗi lần transfer data là một lần có thể ghi đè optimization",
+        "Nếu vừa đổidụng cụ gắp mà chưa cập nhật payload/CoG thì gần như chắc chắn lỗi quay lại"
+      ],
+      "an_toan": [
+        "Lỗi này tự kéo dừng khẩn cấp và tắt nguồn motor — kiểm tra người/không gian trước khi cho chạy lại",
+        "Chỉ người được đào tạo mới đổi tham số tốc độ; đặt chế độ quá cao làm mất hiệu lực các giới hạn động học đã tính khiđánh giá rủi ro"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "SAF-02",
+        "PGM-02",
+        "CAL-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Error: Command speed limit error — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 1:08 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698299-error-command-speed-limit-error",
+        "so_doc_gia": "60000698299",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "command speed limit",
+          "en": "giới hạn tốc độ lệnh",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "optimal speed control",
+          "en": "chức năng tối ưu tốc độ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "CoG offset",
+          "en": "Offsets tâm trọng lực",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "TCP",
+          "en": "tâm đầu dụng cụ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "PGM-01",
+      "ten_loi": {
+        "vi": "Báo 83501024 failed to take arm semaphore: chương trình ra lệnh chuyển động khi chưa giữ được quyền trục",
+        "en": "Error 83501024 failed to take arm semaphore"
+      },
+      "nhom_thiet_bi": "Chương trình robot / WinCAPS III",
+      "dau_hieu": [
+        {
+          "vi": "Error log RC8/RC8A/COBOTTA hiện 83501024 khi chạy đa chương trình",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Một chương trình khởi động được nhưng robot không chuyển động theo nó",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Hai chương trình cùng chờ nhau, cell đứng yên",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Chương trình thi hành lệnh chuyển động mà chưa TakeArm nên không giữ được arm semaphore",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB Problem: program did not take arm semaphore, but it tried to execute robot motion commands"
+        },
+        {
+          "mo_ta_vi": "Chương trình khác đã giữ semaphore trước đó, nên lần take này thất bại",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB Problem: another program has already taken the semaphore"
+        },
+        {
+          "mo_ta_vi": "Semaphore bị giữ mà không nhả — thiếu GIVEARM hoặc thiếu End Sub ở cuối chương trình con",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Thêm lệnh TAKEARM vào đầu chương trình trước mọi lệnh chuyển động của robot"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Sửa để không có hai chương trình cùng take arm semaphore đồng thời"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Bảo đảm mỗi chương trình nhả semaphore bằng GIVEARM hoặc bằng End Sub"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Khi cần chuyển quyền giữa hai chương trình, dùng cặp GIVEARM rồi TAKEARM"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Nếu dùng Extended-Joints, tổ chức theo Arm Groups để nhiều chương trình cùng TAKEARM mà không xung đột, miễn là không trùng trục"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Nạp lại chương trình và chạy tuần tự từng chương trình để xác nhận hết 83501024"
+        }
+      ],
+      "luu_y_tho": [
+        "End Sub cũng nhả semaphore — nhiều lỗi 'treo quyền trục' là do chương trình thoát sớm mà không tới GIVEARM",
+        "Hiệu lệnh TakeArmState giúp biết ai đang giữ semaphore mà không phải đoán"
+      ],
+      "an_toan": [
+        "Chạy nhiều chương trình đồng thời trên cùng tay máy là thay đổi hành vi cell: phải đánh giá rủi ro và thử nghiệm ở tốc độ thấp, trong vùng không có người"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "PGM-02",
+        "HMI-01",
+        "NET-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Error: Failed to take arm semaphore — DENSO Robotics Knowledge Base, Modified on Wed, Mar 5, 2025 at 12:10 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698288-error-83501024-failed-to-take-arm-semaphore",
+        "so_doc_gia": "60000698288",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "arm semaphore",
+          "en": "cờ quyền trục (arm semaphore)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "Extended-Joints",
+          "en": "khối trục mở rộng",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "Arm Groups",
+          "en": "nhóm trục",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "PGM-02",
+      "ten_loi": {
+        "vi": "Báo 81608001 khi gọi Pallet.CalcPos: tham số xếp pallet chưa được khởi tạo đúng (position number = 0 hoặc Stack count = 0)",
+        "en": "Palletizing Pallet.CalcPos error 81608001"
+      },
+      "nhom_thiet_bi": "Chương trình robot / WinCAPS III",
+      "dau_hieu": [
+        {
+          "vi": "Error 81608001 sinh ra ngay khi chạy lệnh Pallet.CalcPos",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot dừng ở công đoạn xếp pallet, không sinh được tọa độ đích",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Invalid parameter error khi số hiệu vị trí đích hoặc số lớp đang đặt bằng 0",
+          "kieu": "tin_hieu_may"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Một hoặc nhiều tham số của Pallet.CalcPos chưa được khởi tạo đúng",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: This error usually happens when some of the arguments from the Pallet.CalcPos have not been correctly initialized"
+        },
+        {
+          "mo_ta_vi": "Pallet target position number đặt bằng 0 hoặc vượt quá (số cột × số hàng)",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB nêu rõ giá trị phải trong khoảng 1 đến (columns X rows), bằng 0 sẽ sinh Invalid parameter error"
+        },
+        {
+          "mo_ta_vi": "Stack count đặt bằng 0 trong khi lớp xếp đầu tiên phải bắt đầu từ 1",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bài KB: first stacked layer starts at 1; set to 0 thì Invalid parameter error"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Rà lại toàn bộ tham số của lệnh Pallet.CalcPos: divisions P1_P3, divisions P1_P2, chiều cao một lớp, 4 vị trí góc pallet P1–P4, position number, Stack count"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Kiểm tra Pallet target position number nằm trong khoảng 1 đến (số cột × số hàng), sửa nếu đang bằng 0"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Nếu không xếp theo lớp, bỏ Stack count (nó là tham số tùy chọn); nếu có xếp lớp thì đặt từ 1 trở lên"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Xác nhận 4 vị trí góc pallet đã được dạy và gán đúng biến"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Chạy lại lệnh và kiểm tra các vị trí sinh ra khớp với khai báo pallet"
+        }
+      ],
+      "luu_y_tho": [
+        "Lỗi áp dụng RC8/RC8A/COBOTTA/RC9 — dòng cũ RC7 không dùng lệnh này",
+        "Hay gặp nhất là biến đếm position number bị reset về 0 ở đầu ca"
+      ],
+      "an_toan": [
+        "Thử nghiệm chương trình xếp pallet phải trong vùng không có người; vị trí sinh ra sai có thể làm robot đập vào pallet hoặc người"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "PGM-01",
+        "SPD-01",
+        "HMI-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "DENSO robot PacScript Palletizing command Pallet.CalcPos getting error 81608001 — DENSO Robotics Knowledge Base, Modified on Wed, Oct 16, 2024 at 7:31 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000711470-palletizing-command-pallet-calcpos-getting-error-81608001",
+        "so_doc_gia": "60000711470",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "palletizing",
+          "en": "xếp pallet",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "divisions",
+          "en": "số ô chia",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "stack count",
+          "en": "số lớp xếp",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "SAF-01",
+      "ten_loi": {
+        "vi": "RC8A không cho chạy AUTO vì các đầu vào Safety Motion đang bật nhưng chưa được đấu dây hoặc chưa cấu hình",
+        "en": "Disabling Safety Motion inputs on RC8A"
+      },
+      "nhom_thiet_bi": "An toàn chuyển động (Safety Motion)",
+      "dau_hieu": [
+        {
+          "vi": "Controller không chạy chuyển động robot ở AUTO dù chương trình đúng",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Báo lỗi thiếu tín hiệu an toàn ở đầu vào safety motion",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Xảy ra ngay ở giai đoạn tích hợp/lắp đặt, khi các thiết bị an toàn chưa được vào dây",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Mặc định của DENSO là bật các đầu vào safety motion; nếu chưa đấu dây hoặc chưa disable thì controller chặn AUTO",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: By default, the safety motion inputs are enabled and will prevent the controller from running robot motion in AUTO if the inputs are not wiring in or disabled"
+        },
+        {
+          "mo_ta_vi": "Sửa tham số trong WinCAPS3 nhưng chưa gửi parameter xuống RC8A và chưa reboot",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Tạo hoặc mở dự án WinCAPS3 chứa robot đang được tích hợp"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Trong WinCAPS3 chọn PROJECT → PARAMETER → SAFETY để xem và bật/tắt các đầu vào safety motion"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Chọn và sửa từng đầu vào safety motion cần thay đổi"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Truyền dữ liệu trở lại RC8A: CONNECT → TRANSFER DATA → SEND PARAMETER"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Khởi động lại controller sau khi truyền xong"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Mở RC8A safety parameter tool (cài tự động cùng WinCAPS3), đăng nhập quyền programmer"
+        },
+        {
+          "thu_tu": 7,
+          "hanh_dong_vi": "FILE → OPEN PROJECT, chọn file .WPJ của dự án"
+        },
+        {
+          "thu_tu": 8,
+          "hanh_dong_vi": "Bấm CONNECT, vào PARAMETER, nhập đúng IP của controller rồi bấm Send"
+        },
+        {
+          "thu_tu": 9,
+          "hanh_dong_vi": "Khởi động lại controller sau khi truyền tham số an toàn hoàn tất"
+        },
+        {
+          "thu_tu": 10,
+          "hanh_dong_vi": "Khi đã lắp xong thiết bị an toàn: bật lại đầy đủ các đầu vào safety motion và chạy thử lại toàn bộ chức năng an toàn"
+        }
+      ],
+      "luu_y_tho": [
+        "Tắt safety motion chỉ là mẹo cho giai đoạn lập trình/chạy thử, không phải cấu hình để vận hành",
+        "Chức năng Safety Motion giám sát vị trí và tốc độ, dùng được nó thì giảm khoảng cách an toàn và mở rộng vùng người–robot làm việc chung",
+        "Có hai lần reboot trong quy trình — quên lần thứ hai là lỗi vẫn còn"
+      ],
+      "an_toan": [
+        "Safety Motion của RC8A tuân thủ IEC 61508 về yêu cầu an toàn — mọi việc tắt/bật phải được người có trách nhiệm về an toàn máy phê duyệt và ghi hồ sơ",
+        "Không được đưa cell vào sản xuất khi còn tắt đầu vào safety motion",
+        "Đọc Legal Disclaimer của DENSO trước khi thực hiện"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "SAF-02",
+        "IO-01",
+        "CTL-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Disabling Safety Motion features — DENSO Robotics Knowledge Base, Modified on Thu, Oct 10, 2024 at 9:13 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000854660-disabling-safety-motion-features",
+        "so_doc_gia": "60000854660",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "Safety Motion",
+          "en": "chức năng an toàn chuyển động",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "safe distance",
+          "en": "khoảng cách an toàn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "safety parameter tool",
+          "en": "công cụ tham số an toàn",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "SAF-02",
+      "ten_loi": {
+        "vi": "Robot dừng giữa chừng vì va chạm hoặc chạm vùng cấm: nhầm giữa Collision Detection, Areas of Interference và Virtual Fence",
+        "en": "Collision detection vs virtual fence vs areas of interference"
+      },
+      "nhom_thiet_bi": "An toàn chuyển động (Safety Motion)",
+      "dau_hieu": [
+        {
+          "vi": "Robot dừng và tắt nguồn motor khi dòng điện một motor vượt ngưỡng đã đặt",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot dừng vì TCP đi vào/ra vùng khối hộp đã khai báo",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Robot dừng tức thời nhưng motor vẫn cấp nguồn, vẫn đẩy/di chuyển ra khỏi fence được",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Va chạm thật xảy ra nhưng không có cảnh báo nào — vì các vật ngoài TCP không được Areas of Interference giám sát"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Không phân biệt được 3 cơ chế: Collision Detection giám sát dòng motor, Areas of Interference chỉ giám sát điểm TCP, Virtual Fence giám sát toàn bộ thân tay máy và cả dụng cụ",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB mô tả riêng từng cơ chế và nêu rõ giới hạn TCP của Interference Areas cũng như phạm vi toàn thân của Virtual Fence"
+        },
+        {
+          "mo_ta_vi": "Vùng/tool thực tế vượt ra ngoài TCP nên lọt qua Interference Area; cần Virtual Fence mới bắt được",
+          "do_phoi_bien": "trung"
+        },
+        {
+          "mo_ta_vi": "Virtual Fence phải khai báo offline trong WinCAPS3 và cần license trả phí — không bật được tại chỗ bằng pendant",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định robot dừng bởi cơ chế nào: đọc error log và xem motor power có bị tắt hay không"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Nếu là collision detection: kiểm tra tải, ma sát, va chạm cơ khí thật; ngưỡng phát hiện có thể bật/tắt và đặt lại trong chương trình"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Nếu là interference area: rà lại tọa độ vùng khối hộp và tool offset đang dùng để định nghĩa TCP"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Nếu cần bảo vệ cả thân robot/dụng cụ: dùng Virtual Fence, tạo hàng rào 3D trong WinCAPS3 và chỉnh độ phân giải fence cho phù hợp"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Với Virtual Fence, khi robot chạm fence nó dừng tức thời nhưng motor vẫn bật — di chuyển robot ra khỏi fence rồi tiếp tục"
+        },
+        {
+          "thu_tu": 6,
+          "hanh_dong_vi": "Kiểm tra lại license/độ khả dụng của tính năng trước khi hứa tiến bộ với bộ an toàn"
+        }
+      ],
+      "luu_y_tho": [
+        "Collision detection chỉ GIẢM xung lượng va chạm, nó không ngăn robot đâm vào vật cản",
+        "Cả ba cơ chế đều cho phép bật/tắt trong chương trình, dễ bị ai đó tắt tạm rồi quên bật lại",
+        "Virtual Fence lấy phí; Collision Detection và Interference Area có sẵn trong RC8 không cần license"
+      ],
+      "an_toan": [
+        "Không được coi collision detection/virtual fence là thiết bị an toàn con người thay cho các chức năng an toàn được chứng nhận",
+        "Thay đổi vùng cấm/hàng rào ảo phải được bộ an toàn máy duyệt và thử nghiệm ở tốc độ thấp"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "SAF-01",
+        "SPD-01",
+        "MAN-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Collision Detection vs. Virtual Fence vs. Areas of Interference — DENSO Robotics Knowledge Base, Modified on Thu, Oct 10, 2024 at 8:19 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000714126-collision-detection-vs-virtual-fence-vs-areas-of-interference",
+        "so_doc_gia": "60000714126",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "collision detection",
+          "en": "phát hiện va chạm",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "areas of interference",
+          "en": "vùng can thiệp",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "virtual fence",
+          "en": "hàng rào ảo",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "tool offset",
+          "en": "Offsets dụng cụ",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "PWR-01",
+      "ten_loi": {
+        "vi": "CB nguồn của cell robot nhảy/mất điện khi robot vận hành: chọn sai khả năng cắt hoặc dùng loại chống rò không hợp inverter",
+        "en": "Power supply circuit breaker recommendation for RC8A"
+      },
+      "nhom_thiet_bi": "Nguồn cấp / cắt tải cell robot",
+      "dau_hieu": [
+        {
+          "vi": "CB nhảy khi robot khởi động hoặc tăng tốc, lặp lại có tính chu kỳ theo động tác",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "CB loại thường dùng cho phụ tải trở, không phải loại chuyên cho inverter, bị cắt khi robot chạy",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Tiết diện dây và dòng danh định không khớp khuyến nghị (cable 1,5 mm², dòng 10 A, MCCB 12,5 A)",
+          "kieu": "do_luong"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "CB được chọn có khả năng cắt thấp hơn khuyến nghị của DENSO nên bị cắt do chính hoạt động của robot",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: Using a circuit breaker with breaking capacity lower than the following specification may cause the circuit breaker to be shut down due to robot operation"
+        },
+        {
+          "mo_ta_vi": "Dòng rò cao tần đặc trưng của inverter làm CB chống rò thường xuyên tác động; DENSO yêu cầu loại chống rò chịu cao tần",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: Use a high frequency-proof leakage breaker for inverters"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Kiểm tra CB đặt giữa nguồn AC và robot: chọn khả năng cắt cao hơn mức khuyến nghị của DENSO (MCCB 12,5 A)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Đối chiếu dây nguồn 1,5 mm² và dòng làm việc 10 A theo khuyến nghị"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Chọn CB chống rò loại chịu cao tần dành cho inverter (ví dụ DENSO nêu: CP33V/15 của Fuji Electric)"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Kiểm tra tiếp địa và đo dòng rò của hệ thống trước khi đóng điện lại"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Đóng điện và chạy full cycle với gia tốc/tốc độ thật để xác nhận CB không còn tác động"
+        }
+      ],
+      "luu_y_tho": [
+        "CB nhảy theo động tác robot là dấu hiệu điển hình của dòng rò cao tần chứ không phải quá tải cơ khí",
+        "Đối chiếu EN 60204-1 khi thiết kế lại phần cắt tải của cell"
+      ],
+      "an_toan": [
+        "Phải có biện pháp phòng ngừa nguy cơ điện, chẳng hạn điện giật do dòng rò hoặc lỗi chạm mass",
+        "Bắt buộc dùng CB chống rò; tham chiếu EN 60204-1 cho các biện pháp phòng ngừa",
+        "Việc chọn/thay CB phải do người có chuyên môn điện thực hiện, có khóa/cắt nguồn trước khi thao tác"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "IO-01",
+        "CTL-03",
+        "PM-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Power Supply Circuit Breaker for DENSO RC8A (Recommendation) — DENSO Robotics Knowledge Base, Modified on Wed, Oct 16, 2024 at 8:28 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698283-power-supply-circuit-breaker-for-rc8a-recommendation-",
+        "so_doc_gia": "60000698283",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "MCCB",
+          "en": "aptômét khối",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "leakage breaker",
+          "en": "CB chống dòng rò",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "breaking capacity",
+          "en": "khả năng cắt",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "grounding fault",
+          "en": "hỏng cách điện/chạm mass",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "OP-01",
+      "ten_loi": {
+        "vi": "Cắm/rút teach pendant khi controller đang bật nguồn: có thể gây lỗi cổng I/O và hỏng controller",
+        "en": "Can you unplug or plug a teach pendant with the power on"
+      },
+      "nhom_thiet_bi": "Vận hành – Teach pendant",
+      "dau_hieu": [
+        {
+          "vi": "Vừa cắm pendant vào lúc controller đang bật thì phát sinh lỗi",
+          "kieu": "tin_hieu_may"
+        },
+        {
+          "vi": "Cell chạy không cắm pendant (dùng dummy plug), muốn cắm pendant vào đọc mã lỗi",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Pendant không lên màn hình hoặc controller báo lỗi bất thường sau khi tháo lắp cáp",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Tháo lắp cáp pendant khi còn nguồn — DENSO trả lời tuyệt đối không được làm",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: No, you should never unplug or plug in the pendant while the controller power is on"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Tắt nguồn bộ điều khiển"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Chờ vài giây cho nguồn tích bên trong xả hết",
+          "thoi_gian_giay": 10
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Rút dummy plug và cắm/install cáp pendant (hoặc tháo pendant ra) khi nguồn đã tắt"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Bật lại nguồn và kiểm tra pendant lên bình thường, không còn lỗi"
+        }
+      ],
+      "luu_y_tho": [
+        "Owner's manual có cách ngắt teach pendant khi controller vẫn còn nguồn — nếu buộc phải làm thì tra manual 001776, không làm theo trí nhớ",
+        "Ghi nhớ cặp bài học: cell không pendant thì tắt nguồn mới được rút dummy plug"
+      ],
+      "an_toan": [
+        "Tuyệt đối không cắm hay rút pendant khi controller đang bật nguồn",
+        "Luôn tắt nguồn và chờ vài giây trước khi tháo hoặc lắp bất kỳ cáp nào"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "ENC-01",
+        "CTL-01",
+        "HMI-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Can you unplug or plug a teach pendant with the power on? — DENSO Robotics Knowledge Base, Modified on Wed, Jul 7, 2021 at 3:46 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000697372-can-you-unplug-or-plug-a-teach-pendant-with-the-power-on-",
+        "so_doc_gia": "60000697372",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "teach pendant",
+          "en": "bảng dạy cầm tay (teach pendant)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "dummy plug",
+          "en": "nút che cổng",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "owner's manual",
+          "en": "sổ tay vận hành",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "QLT-01",
+      "ten_loi": {
+        "vi": "Phàn nàn 'robot kém chính xác' nhưng thật ra là nhầm giữa accuracy và repeatability: robot chỉ được đánh giá bằng độ lặp lại",
+        "en": "Robot accuracy vs robot repeatability"
+      },
+      "nhom_thiet_bi": "Chất lượng định vị robot",
+      "dau_hieu": [
+        {
+          "vi": "Đo đi đo lại cùng một điểm đã dạy thì rất sát nhau, nhưng lệnh 'đi +300 mm theo X' lại lệch",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Sai số thay đổi theo vị trí trong không gian, tốc độ chạy và tải đang mang",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Tiêu chuẩn bàn giao chỉ ghi một con số repeatability, không có con số accuracy",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Accuracy là khoảng lệch giữa cái được yêu cầu và cái robot thực hiện (dạng chuyển động tương đối/offset); repeatability là độ lặp khi quay về một điểm tuyệt đối đã dạy",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB định nghĩa rõ cả hai và nêu ví dụ 300 mm theo trục X"
+        },
+        {
+          "mo_ta_vi": "Đòi robot 'đạt accuracy' là ngoài khả năng danh định vì accuracy thay đổi theo vị trí, tốc độ, tải — hầu hết robot không được xếp hạng accuracy",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: most, if not all, robots are not rated for accuracy... they are generally rated with a repeatability spec alone"
+        },
+        {
+          "mo_ta_vi": "Sai lệch tích lũy do chưa hiệu chuẩn lại hoặcdụng cụ gắp/mâm cặp mòn",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Phân loại phép đo: kiểm tra repeatability bằng cách cho robot đi về cùng điểm đã dạy nhiều lần; kiểm tra accuracy bằng lệnh offset"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Nếu repeatability đạt mà accuracy lệch, xét tới hiệu chuẩn CALSET, độ cứng kết cấu và_offsets tool"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Ghi lại điều kiện đo: vị trí trong không gian, tốc độ, tải đang mang vì chúng làm accuracy thay đổi"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Thỏa thuận lại tiêu chí nghiệm thu theo độ lặp lại danh định của robot, không dùng con số accuracy mà nhà sản xuất không công bố"
+        }
+      ],
+      "luu_y_tho": [
+        "Repeatability đo từ một vị trí tuyệt đối đã dạy tới vị trí tuyệt đối đã dạy tiếp theo (A→B); accuracy đo của một lệnh tương đối",
+        "Trước khi thay thế thiết bị, xác định rõ đang phàn nàn về loại sai số nào"
+      ],
+      "an_toan": [],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "CAL-01",
+        "ENC-01",
+        "PM-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Denso Robot Accuracy vs. Robot Repeatability — DENSO Robotics Knowledge Base, Modified on Wed, Feb 26, 2025 at 3:23 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000697365-denso-robot-accuracy-vs-robot-repeatability-precision",
+        "so_doc_gia": "60000697365",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "accuracy",
+          "en": "độ đúng (độ chính xác tuyệt đối)",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "repeatability",
+          "en": "độ lặp lại",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "precision",
+          "en": "độ tinh",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "offset move",
+          "en": "chuyển động tương đối",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "PM-01",
+      "ten_loi": {
+        "vi": "Bỏ lịch bảo dưỡng định kỳ VS-6556/6577: pin encoder quá 2 năm chưa thay, controller nóng vì bụi, robot mất độ chính xác",
+        "en": "VS-6556/6577 preventive maintenance and inspection"
+      },
+      "nhom_thiet_bi": "Bảo dưỡng định kỳ dây chuyền",
+      "dau_hieu": [
+        {
+          "vi": "Không có bản ghi kiểm tra hằng ngày/quý cho tay máy trong cell",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Controller quá nhiệt, bụi bám quạt/khe tản nhiệt",
+          "kieu": "nhin"
+        },
+        {
+          "vi": "Đã hơn 2 năm kể từ lần thay pin encoder gần nhất",
+          "kieu": "do_luong"
+        },
+        {
+          "vi": "Độ chính xác của robot giảm dần dù không thay đổi chương trình",
+          "kieu": "do_luong"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Ca kiểm tra hằng ngày bị bỏ — mục đích của nó là để sử dụng robot an toàn",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bảng No./Interval/Purpose trong bài KB, dòng Daily"
+        },
+        {
+          "mo_ta_vi": "Không kiểm tra theo quý khiến hỏng do quá nhiệt của bộ điều khiển không bị phát hiện sớm",
+          "do_phoi_bien": "trung",
+          "can_cu": "Bài KB: Quarterly — để duy trì độ chính xác của robot và ngăn hỏng hóc do quá nhiệt bộ điều khiển"
+        },
+        {
+          "mo_ta_vi": "Không thay pin encoder theo kỳ hai năm (biennial) làm mất dữ liệu vị trí của encoder tuyệt đối",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: Biennial — để giữ dữ liệu vị trí trong encoder tuyệt đối điện tử, thay pin dự phòng theo kỳ 2 năm"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Lập lịch ba tầng: hằng ngày (an toàn khi dùng robot), hằng quý (duy trì độ chính xác, chống quá nhiệt controller), hai năm một lần (thay pin encoder)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Trước khi bảo dưỡng, đọc SAFETY PRECAUTIONS cùng mục 'Precautions while Robot is Running' và 'Others'"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Giao việc bảo dưỡng cho người đã được đào tạo, có năng lực làm an toàn"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Thực hiện thay pin encoder đúng quy trình theo series (HS/HM/VP)"
+        },
+        {
+          "thu_tu": 5,
+          "hanh_dong_vi": "Ghi lại ngày thay pin và đặt ngày thay lần kế tiếp trên controller"
+        }
+      ],
+      "luu_y_tho": [
+        "Phần lớn ca lỗi 641X/8540467X bắt nguồn từ việc quên lịch 2 năm này",
+        "Bảo dưỡng quý nhắm vào quá nhiệt controller — đây là dạng hỏng âm ỉ, không có mã lỗi báo trước"
+      ],
+      "an_toan": [
+        "Bảo dưỡng và kiểm tra bắt buộc do người đã được đào tạo, đủ năng lực thực hiện an toàn, và phải đọc SAFETY PRECAUTIONS trước khi làm"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "BAT-03",
+        "BAT-04",
+        "BAT-05",
+        "ENC-01",
+        "QLT-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "VS-6556/6577 Series Preventive Maintenance and Inspection — DENSO Robotics Knowledge Base, Modified on Tue, Oct 22, 2024 at 6:39 PM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000698596-vs-6556-6577-series-preventive-maintenance-and-inspection",
+        "so_doc_gia": "60000698596",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "preventive maintenance",
+          "en": "bảo dưỡng phòng ngừa",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "biennial",
+          "en": "hai năm một lần",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "electronic absolute encoder",
+          "en": "encoder tuyệt đối điện tử",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "ma_loi": "MAN-01",
+      "ten_loi": {
+        "vi": "Không đẩy tay được robot để căn chỉnhdụng cụ gắp: trục có phanh hãm nên khóa chặt, chỉ đẩy được khi nhả phanh hoặc trục không có phanh",
+        "en": "Can you move a robot by hand"
+      },
+      "nhom_thiet_bi": "Vận hành – Teach pendant",
+      "dau_hieu": [
+        {
+          "vi": "Cắm tay đẩy trục nhưng robot không nhúc nhích",
+          "kieu": "cam_giac"
+        },
+        {
+          "vi": "Một số trục đẩy được, một số thì không (trục không có phanh vs trục có phanh)",
+          "kieu": "cam_giac"
+        },
+        {
+          "vi": "Đòi hỏi người vận hành ghi nhãn robot là 'dễ đẩy' như dòng cộng tác nhưng đây là robot công nghiệp",
+          "kieu": "nhin"
+        }
+      ],
+      "nguyen_nhan": [
+        {
+          "mo_ta_vi": "Line-up robot công nghiệp của DENSO không cho phép di chuyển bằng tay, trừ trục motor không có phanh hoặc khi đã nhả phanh qua pendant",
+          "do_phoi_bien": "cao",
+          "can_cu": "Bài KB: For our industrial robot lineup it is not possible unless you are moving a joint motor that does not have a brake or you have released the brakes through the pendant"
+        },
+        {
+          "mo_ta_vi": "Nhân viên quen COBOTTA (robot cộng tác đẩy tay được) áp dụng cách làm đó cho robot công nghiệp",
+          "do_phoi_bien": "trung"
+        }
+      ],
+      "cac_buoc_xu_ly": [
+        {
+          "thu_tu": 1,
+          "hanh_dong_vi": "Xác định robot là dòng công nghiệp hay dòng cộng tác (COBOTTA)"
+        },
+        {
+          "thu_tu": 2,
+          "hanh_dong_vi": "Nếu là robot công nghiệp: không cưỡng bức bằng tay; dùng chức năng nhả phanh trục qua pendant khi thật sự cần (xem bài How to release axis brake)"
+        },
+        {
+          "thu_tu": 3,
+          "hanh_dong_vi": "Sau khi nhả phanh để làm CALSET hoặc căn chỉnh, đặt lại phanh và xác nhận trục giữ vị trí"
+        },
+        {
+          "thu_tu": 4,
+          "hanh_dong_vi": "Với COBOTTA, đẩy tay để dạy vị trí là thao tác bình thường trong lập trình"
+        }
+      ],
+      "luu_y_tho": [
+        "Nhả phanh trục cho phép tay máy rơi tự do dưới trọng lượng — luôn hỗ trợ/kẹp chi tiết trước khi nhả",
+        "Quy trình CALSET có bước nhả phanh, đó là lý do chính đáng duy nhất để làm việc này"
+      ],
+      "an_toan": [
+        "Không dùng lực cưỡng bức tay máy công nghiệp khi phanh còn hãm — hư hộp giảm tốc và có thể gây thương tích khi trục bật tự do",
+        "Khi nhả phanh, robot có thể rơi theo trọng lực: phải có người đỡ hoặc kê chặn"
+      ],
+      "thoi_gian_phoi_bien_phut": null,
+      "bien_the_khac": [],
+      "lien_quan": [
+        "CAL-01",
+        "SAF-02",
+        "OP-01"
+      ],
+      "nguon": {
+        "loai": "tai_lieu_cong_khai",
+        "mo_ta": "Can you move a robot by hand? — DENSO Robotics Knowledge Base, Modified on Tue, Jun 8, 2021 at 9:49 AM (nội dung được paraphrase, không sao chép nguyên văn)",
+        "url": "https://support.densorobotics.com/en/support/solutions/articles/60000697369-can-you-move-a-robot-by-hand-",
+        "so_doc_gia": "60000697369",
+        "ngay_truy_cap": "2026-10-23"
+      },
+      "nguoi_duyet": [
+        {
+          "ten": "CHUA_DUYET"
+        }
+      ],
+      "trang_thai_duyet": "chua_duyet",
+      "nhat_ky_dich": [
+        {
+          "vi": "brake release",
+          "en": "nhả phanh trục",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "collaborative robot",
+          "en": "robot cộng tác",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        },
+        {
+          "vi": "joint motor",
+          "en": "motor trục",
+          "tac_gia": "Qoder (AI) - chua co chuyen gia duyet",
+          "ngay": "2026-10-23"
+        }
+      ]
+    }
+  ]
+}

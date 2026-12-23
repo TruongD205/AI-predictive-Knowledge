@@ -1,0 +1,4 @@
+Model name decoder for 4 axis arms : Knowledge Base
+Modified on Wed, Mar 5, 2025 at 9:42 AM 
+Overview 
+The robot model is coded as shown below. You can obtain a lot of information from your robot arm specifications by understanding what each section of the model number mean. There are two version of coding.
