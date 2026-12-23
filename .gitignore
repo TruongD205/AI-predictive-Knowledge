@@ -1,3 +1,17 @@
-# Bo qua cac file nen dung luong lon (giu nguyen tren may cuc bo)
+# Bo qua file nen dung luong lon va tai lieu phu ngoai vi (giu nguyen tren may cuc bo)
 *.zip
 *.rar
+denso_parts.csv
+kho_tri_thuc_mau.csv
+kho_tri_thuc_mau.json
+site_app.js
+site_home.html
+site_styles.css
+
+# Bo qua du lieu test-bench ban dau va file tho/pipeline trung gian trong mau_ban_ghi
+mau_ban_ghi/bang-kiem-danh-gia-truy-xuat.csv
+mau_ban_ghi/cau-hoi-dap-an-chuan.json
+mau_ban_ghi/kho_loi_gop.csv
+mau_ban_ghi/tai-lieu-cong-khai-denso.json
+mau_ban_ghi/tai-lieu-cong-khai-denso-batch2.json
+mau_ban_ghi/su_co_day_chuyen/
