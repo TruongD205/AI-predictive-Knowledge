@@ -3,7 +3,9 @@ const path = require('path');
 const { createRetriever, loadDefaultDataset } = require('./retrieval');
 
 const { records } = loadDefaultDataset();
-const goldPath = path.join(__dirname, '..', 'Truong_dulieu', 'danh-gia-gold-set', 'cau-hoi-dap-an-chuan-gop.json');
+const localGoldPath = path.join(__dirname, '..', 'du_lieu', 'bo_cau_hoi_dap_an_chuan_100_cau.json');
+const teamGoldPath = path.join(__dirname, '..', 'Truong_dulieu', 'danh-gia-gold-set', 'cau-hoi-dap-an-chuan-gop.json');
+const goldPath = fs.existsSync(localGoldPath) ? localGoldPath : teamGoldPath;
 const gold = JSON.parse(fs.readFileSync(goldPath, 'utf8'));
 
 const gateMinScore = Number(process.env.GATE_SCORE || 15.0);

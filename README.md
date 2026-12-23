@@ -1,18 +1,19 @@
 # Hệ thống truy xuất tri thức xử lý sự cố dây chuyền (NCKH)
 
-Thư mục `Truong_demo` chạy trực tiếp trên bộ dữ liệu chuẩn `../Truong_dulieu/du-lieu-chuan/kho-su-co-day-chuyen.json` (54 bản ghi) và bộ kiểm thử `../Truong_dulieu/danh-gia-gold-set/cau-hoi-dap-an-chuan-gop.json` (118 câu hỏi). Không cần cài thêm thư viện ngoài (`npm install`), chỉ cần cài sẵn **Node.js**.
+Repository được tổ chức gọn thành 3 thư mục chính:
+- `demo/` — Mã nguồn Web Demo hỏi đáp & đánh giá (`server.js`, `retrieval.js`, `eval.js`, `chay_demo.bat`, `public/index.html`)
+- `du_lieu/` — Kho tri thức chuẩn (`kho_tri_thuc_day_chuyen_denso.json` / `.csv` gồm 80 bản ghi), schema (`ban-ghi-loi.schema.json`) và bộ kiểm thử Gold set (`bo_cau_hoi_dap_an_chuan_100_cau.json`)
+- `tai_lieu/` — Tài liệu tổng hợp hồ sơ khoa học (`Tong_hop_NCKH_DENSO.md`)
 
-> **Lưu ý cấu trúc thư mục khi tải về máy khác:**
-> Hãy đặt `Truong_demo/` và `Truong_dulieu/` nằm **cùng một thư mục cha** (ví dụ `NCKH/Truong_demo` và `NCKH/Truong_dulieu`). Toàn bộ mã nguồn đều dùng đường dẫn tương đối nên chạy được trên mọi máy mà không cần sửa code.
+Không cần cài thêm thư viện ngoài (`npm install`), chỉ cần cài sẵn **Node.js**.
 
 ---
 
 ## 1. Cách chạy giao diện Web hỏi đáp (Demo)
-- **Cách nhanh nhất (Windows):** Mở thư mục `Truong_demo` và bấm đúp vào file `chay_demo.bat` → tự khởi động server và mở trình duyệt tại `http://localhost:3000`.
+- **Cách nhanh nhất (Windows):** Mở thư mục `demo/` và bấm đúp vào file `chay_demo.bat` → tự khởi động server và mở trình duyệt tại `http://localhost:3000`.
 - **Hoặc chạy bằng dòng lệnh (PowerShell / Terminal):**
-  Mở terminal ngay trong thư mục `Truong_demo` (hoặc `cd` vào đường dẫn `Truong_demo` trên máy của bạn) rồi chạy:
   ```powershell
-  node server.js
+  node demo/server.js
   ```
   Sau đó mở trình duyệt tại `http://localhost:3000`.
 
@@ -22,12 +23,12 @@ Thư mục `Truong_demo` chạy trực tiếp trên bộ dữ liệu chuẩn `..
 
 ---
 
-## 2. Cách chạy đánh giá tự động trên 118 câu hỏi Gold set
-Mở terminal ngay trong thư mục `Truong_demo` và chạy:
+## 2. Cách chạy đánh giá tự động trên Gold set
+Mở terminal ở thư mục gốc của repo và chạy:
 ```powershell
-node eval.js
+node demo/eval.js
 ```
-Kết quả chi tiết từng câu được xuất ra file `ket-qua-danh-gia.csv` ngay trong `Truong_demo/`.
+Kết quả chi tiết từng câu được xuất ra file `demo/ket-qua-danh-gia.csv`.
 
 ---
 

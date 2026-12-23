@@ -263,7 +263,9 @@ function createRetriever(records, options = {}) {
 }
 
 function loadDefaultDataset() {
-  const dataPath = path.join(__dirname, '..', 'Truong_dulieu', 'du-lieu-chuan', 'kho-su-co-day-chuyen.json');
+  const localPath = path.join(__dirname, '..', 'du_lieu', 'kho_tri_thuc_day_chuyen_denso.json');
+  const teamPath = path.join(__dirname, '..', 'Truong_dulieu', 'du-lieu-chuan', 'kho-su-co-day-chuyen.json');
+  const dataPath = fs.existsSync(localPath) ? localPath : teamPath;
   const raw = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   return {
     meta: raw.meta,
